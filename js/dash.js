@@ -153,7 +153,7 @@
     var now = new Date(), mon = addDays(now, -((now.getDay() + 6) % 7)), cap = document.documentElement.getAttribute('data-cap') === '2' ? 2 : 99, types = GP.weekTypes ? GP.weekTypes() : [], plan = {}, done = {};
     types.forEach(function (t) { (PLAN.day[t] || []).forEach(function (e) { plan[e.g] = (plan[e.g] || 0) + Math.min(e.n, cap); }); });
     var lo = iso(mon), hi = iso(addDays(mon, 6));
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!k || k.indexOf('gp-hist-') !== 0) continue; var grp = PLAN.map && PLAN.map[k.slice(8)]; if (!grp) continue; (jget(k, []) || []).forEach(function (e) { if (e.d >= lo && e.d <= hi) done[grp] = (done[grp] || 0) + (e.s || []).filter(Boolean).length; }); } } catch (e) {}
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!k || k.indexOf('gp-hist-') !== 0) continue; var grp = (PLAN.map && PLAN.map[k.slice(8)]) || GP.load('gp-xg-' + k.slice(8)); if (!grp) continue; (jget(k, []) || []).forEach(function (e) { if (e.d >= lo && e.d <= hi) done[grp] = (done[grp] || 0) + (e.s || []).filter(Boolean).length; }); } } catch (e) {}
     var rows = '', tp = 0, td = 0;
     Object.keys(PLAN.names).forEach(function (g) {
       var p = plan[g] || 0, d = done[g] || 0; if (!p && !d) return; tp += p; td += Math.min(d, p || d);

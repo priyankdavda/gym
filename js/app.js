@@ -38,7 +38,7 @@
   /* ---------- tabs with history (Android back button goes to the previous tab) ---------- */
   var panels = $all('.panel-tab');
   var navBtns = $all('#tabs button, #bnav button');
-  var TABS = ['overview', 'din-a', 'din-b', 'din-c', 'muscle', 'diet', 'track', 'advanced'];
+  var TABS = ['overview', 'din-a', 'din-b', 'din-c', 'muscle', 'body', 'diet', 'track', 'advanced'];
   var curTab = null;
 
   function show(id, scroll, push) {

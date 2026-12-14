@@ -2,11 +2,11 @@
    - a copy of the page is kept only when the server marks it as logged-in (header X-GP-Auth),
    - everything is wiped on logout (sync.js calls caches.delete),
    - login/sync (api/) is never cached.
-   Photos and diagrams are cache-first, CSS/JS network-first. Needs https (or localhost). */
-var CACHE = 'gym-plan-v12';
-var V = '?v=17';   // same number as in private/app.php and private/login.php
-var STATIC = ['css/style.css', 'js/i18n.js', 'js/sync.js', 'js/app.js', 'js/track.js', 'js/workout.js', 'js/dash.js', 'js/check.js', 'js/menu.js', 'js/extra.js']
-  .map(function (f) { return f + V; }).concat(['manifest.webmanifest', 'icons/icon-192.png']);
+   Photos, diagrams and the exercise list are cache-first, CSS/JS network-first. Needs https (or localhost). */
+var CACHE = 'gym-plan-v17';
+var V = '?v=22';   // same number as in private/app.php and private/login.php
+var STATIC = ['css/style.css', 'js/i18n.js', 'js/sync.js', 'js/app.js', 'js/track.js', 'js/workout.js', 'js/dash.js', 'js/check.js', 'js/menu.js', 'js/extra.js', 'js/bodymap.js', 'js/library.js']
+  .map(function (f) { return f + V; }).concat(['manifest.webmanifest', 'icons/icon-192.png', 'data/library.json?v=1']);
 var SHELL = 'app-shell';
 
 function keep(req, res) {   // only good replies: a saved 404/503 would stay broken
@@ -43,7 +43,7 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () { return caches.match(SHELL).then(function (hit) { return hit || new Response('Offline hain. Internet aane par dobara kholein.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }); }));
     return;
   }
-  if (/\/(img|mus|icons)\//.test(url.pathname)) {
+  if (/\/(img|mus|icons|data)\//.test(url.pathname)) {
     e.respondWith(caches.match(req).then(function (hit) {
       return hit || fetch(req).then(function (res) { keep(req, res); return res; });
     }));

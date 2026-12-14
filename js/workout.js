@@ -46,7 +46,7 @@
     var vid = $('.vid', ex), guide = $all('details.sec', ex).filter(function (d) { return d.classList.contains('gripsec') || /Steps/.test($('summary', d).textContent); })
       .map(function (d) { return '<details class="sec">' + d.innerHTML + '</details>'; }).join('');
     body.innerHTML =
-      '<div class="wmpics"><img src="' + pics[0] + '" alt="" draggable="false"><img src="' + (pics[1] || pics[0]) + '" alt="" draggable="false"></div>' +
+      (pics.length ? '<div class="wmpics"><img src="' + pics[0] + '" alt="" draggable="false"><img src="' + (pics[1] || pics[0]) + '" alt="" draggable="false"></div>' : '') +
       '<h2 class="wmname">' + title + '</h2><p class="wmsub">' + sub + '</p>' +
       '<div class="wmspecs"><span><small>Sets × Reps</small><b>' + specs[0] + '</b></span><span><small>Rest</small><b>' + specs[1] + '</b></span></div>' +
       '<p class="wmstart">Shuru ka weight: ' + specs[2] + '</p>' +

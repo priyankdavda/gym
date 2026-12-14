@@ -53,23 +53,51 @@
     $('#v-prot').textContent = p; $('#t-prot').textContent = pt;
     $('#b-prot').style.width = Math.min(100, Math.round(p * 100 / pt)) + '%';
     var tr = $('#v-train');
-    tr.textContent = o.tr ? 'Hua · ' + (o.tr === 'F' ? 'Muscle focus' : 'Din ' + o.tr) + (o.sets ? ' · ' + o.sets + ' sets' : '') : (o.sk ? 'Gym nahi gaya' : 'Nahi hua');
-    tr.classList.toggle('ok', !!o.tr);
+    tr.textContent = o.tr ? 'Hua · ' + (o.tr === 'F' ? 'Muscle focus' : 'Din ' + o.tr) + (o.sets ? ' · ' + o.sets + ' sets' : '') : (o.wk ? 'Walk hua' : o.sk ? 'Gym nahi gaya' : 'Nahi hua');
+    tr.classList.toggle('ok', !!(o.tr || o.wk));
     $('#streak-n').textContent = streak();
     $all('.hab', hab).forEach(function (h) {
       var k = h.getAttribute('data-k'); if (!k) return;
       var done = k === 'water' ? (o.water || 0) >= TARGET.water : k === 'steps' ? (o.steps || 0) >= TARGET.steps : k === 'sleep' ? (o.sleep || 0) >= TARGET.sleep : p >= pt * 0.9;
       h.classList.toggle('hit', done);
     });
-    renderCal();
+    renderCal(); renderQuick(o);
+  }
+  /* one tap "done" for the day picked in the calendar (for a workout that was never logged) */
+  function renderQuick(o) {
+    var box = $('#qdone'); if (!box) return;
+    var h = '<strong>' + (selDate === todayIso() ? 'Aaj' : nice(selDate)) + '</strong>';
+    if (o.tr) h += '<span>' + (o.tr === 'F' ? 'Muscle focus' : 'Din ' + o.tr) + ' ✓</span>' + (o.q ? '<button type="button" data-qundo>Galti se mark hua? Hatayein</button>' : '');
+    else {
+      var plan = GP.plan.typeFor(new Date(selDate + 'T12:00:00'));
+      h += '<span>Done mark karein:</span>' + GP.plan.cycle.map(function (k) { return '<button type="button" data-qdone="' + k + '"' + (k === plan ? ' class="plan"' : '') + '>Din ' + k + ' · ' + GP.plan.label[k] + '</button>'; }).join('');
+    }
+    var walk = o.wk ? 'Walk hua ✓ · Hatayein' : 'Walk done';
+    h += '<button type="button" data-qwalk aria-pressed="' + !!o.wk + '"' + (!o.wk && GP.plan.typeFor(new Date(selDate + 'T12:00:00')) === 'walk' ? ' class="plan"' : '') + '>' + walk + '</button>';
+    box.innerHTML = h;
+  }
+  function quickDone(key) {
+    var d = selDate, o = hget(d), plan = GP.plan.typeFor(new Date(d + 'T12:00:00'));
+    o.q = 1; o.qu = { sk: o.sk || 0, miss: GP.plan.missList().indexOf(d) >= 0, alt: GP.plan.alt()[d] || '' };
+    o.tr = key; delete o.sk; delete o.sets; delete o.pl; hset(d, o);
+    GP.plan.removeMiss(d);
+    if (plan !== key) GP.plan.setAlt(d, key);
+    renderHabits();
+  }
+  function quickUndo() {
+    var d = selDate, o = hget(d), was = o.qu || {};
+    delete o.tr; delete o.q; delete o.qu; if (was.sk) o.sk = 1; hset(d, o);
+    GP.plan.setAlt(d, was.alt || null);
+    if (was.miss) GP.plan.addMiss(d);
+    renderHabits();
   }
   function renderCal() {
     var box = $('#cal'); if (!box) return;
     var t = new Date(), dow = (t.getDay() + 6) % 7, start = addDays(t, -dow - 28), out = '', tIso = todayIso();
     for (var i = 0; i < 35; i++) {
       var d = addDays(start, i), s = iso(d), o = hget(s), fut = s > tIso;
-      out += '<button type="button" class="cd l' + hits(o) + (o.tr ? ' tr' : '') + (fut ? ' fut' : '') + (s === selDate ? ' sel' : '') + '" data-d="' + s + '"' + (fut ? ' disabled' : '') +
-        ' title="' + nice(s) + ': ' + hits(o) + ' habits' + (o.tr ? ', ' + (o.tr === 'F' ? 'Muscle focus' : 'Din ' + o.tr) + (o.sets ? ', ' + o.sets + ' sets' : '') : '') + '" aria-label="' + nice(s) + ', ' + hits(o) + ' habits' + (o.tr ? ', workout hua' : '') + '">' + d.getDate() + '</button>';
+      out += '<button type="button" class="cd l' + hits(o) + (o.tr ? ' tr' : '') + (o.wk ? ' wk' : '') + (fut ? ' fut' : '') + (s === selDate ? ' sel' : '') + '" data-d="' + s + '"' + (fut ? ' disabled' : '') +
+        ' title="' + nice(s) + ': ' + hits(o) + ' habits' + (o.tr ? ', ' + (o.tr === 'F' ? 'Muscle focus' : 'Din ' + o.tr) + (o.sets ? ', ' + o.sets + ' sets' : '') : '') + (o.wk ? ', Walk' : '') + '" aria-label="' + nice(s) + ', ' + hits(o) + ' habits' + (o.tr ? ', workout hua' : '') + (o.wk ? ', walk hua' : '') + '">' + d.getDate() + '</button>';
     }
     box.innerHTML = out;
   }
@@ -81,8 +109,8 @@
     var pt = $('.ptxt', sec); if (!pt) return;
     var m = pt.textContent.match(/(\d+)\s*\/\s*(\d+)/); if (!m) return;
     var done = +m[1], total = +m[2], key = sec.getAttribute('data-key'), t = todayIso(), o = hget(t);
-    if (total && done / total >= 0.6) { if (o.tr !== key || o.sets !== done) { o.tr = key; o.sets = done; hset(t, o); } }
-    else if (o.tr === key) { delete o.tr; delete o.sets; hset(t, o); }
+    if (total && done / total >= 0.6) { if (o.tr !== key || o.sets !== done) { o.tr = key; o.sets = done; delete o.q; delete o.qu; hset(t, o); } }
+    else if (o.tr === key && !o.q) { delete o.tr; delete o.sets; hset(t, o); }
     renderHabits(); renderVolume();
   }
 
@@ -245,15 +273,15 @@
     }
   }
   function esc2(s) { return s; }   // parts already contain safe markup built here
-  function histInit() {
-    $all('.ex[data-name]').forEach(function (ex) {
-      var rp = $('.rp', ex), wt = $('.wt', ex); if (!rp) return;
-      var v = load('gp-r-' + ex.id); if (v) rp.value = v;
-      rp.addEventListener('input', function () { store('gp-r-' + ex.id, rp.value); renderHint(ex); });
-      wt.addEventListener('input', function () { renderHint(ex); });
-      renderHint(ex);
-    });
+  function initHist(ex) {
+    var rp = $('.rp', ex), wt = $('.wt', ex); if (!rp) return;
+    var v = load('gp-r-' + ex.id); if (v) rp.value = v;
+    rp.addEventListener('input', function () { store('gp-r-' + ex.id, rp.value); renderHint(ex); });
+    wt.addEventListener('input', function () { renderHint(ex); });
+    renderHint(ex);
   }
+  GP.initHist = initHist;   // also used for the cards made later on the Body tab
+  function histInit() { $all('.ex[data-name]').forEach(initHist); }
 
   /* ======================= weekly volume ======================= */
   function renderVolume() {
@@ -266,7 +294,7 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i); if (!k || k.indexOf('gp-hist-') !== 0) continue;
-        var id = k.slice(8), grp = PLAN.map[id]; if (!grp) continue;
+        var id = k.slice(8), grp = PLAN.map[id] || load('gp-xg-' + id); if (!grp) continue;
         hGet(id).forEach(function (e) { if (e.d >= lo && e.d <= hi) done[grp] = (done[grp] || 0) + e.s.filter(Boolean).length; });
       }
     } catch (e) {}
@@ -407,6 +435,9 @@
     if (t.closest('#b-padd')) { var v = num($('#i-pcustom').value); if (v && v > 0 && v < 500) { updateHab(function (o) { o.pa = (o.pa || []).concat(Math.round(v)); }); $('#i-pcustom').value = ''; } return; }
     if (t.closest('#b-pundo')) { updateHab(function (o) { o.pa = (o.pa || []).slice(0, -1); }); return; }
     if (t.closest('#hab-today')) { selDate = todayIso(); renderHabits(); return; }
+    if ((b = t.closest('[data-qdone]'))) { quickDone(b.getAttribute('data-qdone')); return; }
+    if (t.closest('[data-qundo]')) { quickUndo(); return; }
+    if (t.closest('[data-qwalk]')) { updateHab(function (o) { if (o.wk) delete o.wk; else o.wk = 1; }); return; }
     if ((b = t.closest('.cd'))) { selDate = b.getAttribute('data-d'); renderHabits(); return; }
     if ((b = t.closest('[data-del]'))) { var d = b.getAttribute('data-del'); jset('gp-log', getLog().filter(function (x) { return x.d !== d; })); renderLog(); return; }
     if (t.closest('#bk-export')) { exportData(); return; }

@@ -57,7 +57,7 @@
   }
   function skipDay(date) {
     var k = iso(date), o = hget(k), why = $('#ps-why').value.trim();
-    o.sk = 1; delete o.tr; delete o.sets; if (why) o.nt = why; hset(k, o);
+    o.sk = 1; delete o.tr; delete o.sets; delete o.q; delete o.qu; if (why) o.nt = why; hset(k, o);
     var t = GP.plan.typeFor(date), moved = !!(LABEL[t] && GP.plan.addMiss(k));
     snack(moved ? 'Theek hai. Ye workout agle training din par shift ho gaya.' : 'Theek hai, note ho gaya.', 'ok');
     closeSheet('plansheet', refreshAll);
@@ -113,7 +113,7 @@
   function gname(g) { return NAMES[g] || g; }
   function exById(id) { return EX.filter(function (x) { return x.e === id; })[0]; }
   function makeFocus(P) {
-    var f = { P: P, sel: [], picked: [], mode: 'workout', onPick: null, q: '' };
+    var f = { P: P, sel: [], picked: [], mode: 'workout', onPick: null, q: '', limit: 30 };
     function el(k) { return $('#' + P + '-' + k); }
     f.matches = function () {
       var q = f.q.toLowerCase(), prim = [], sec = [];
@@ -132,11 +132,15 @@
       var m = f.matches(), html = '';
       function row(e) {
         var on = f.picked.indexOf(e.e) >= 0, gs = e.g.map(gname).join(', ');
-        return '<div class="fx' + (on ? ' on' : '') + '" data-e="' + e.e + '" role="checkbox" aria-checked="' + on + '" tabindex="0"><img src="img/' + e.id + '_0.jpg" alt="" loading="lazy" width="64" height="48" draggable="false"><span class="fxn"><strong>' + esc(e.n) + '</strong><small>' + esc(gs) + ' · ' + esc(e.t) + (e.o ? ' · Optional' : ' · Main plan') + '</small></span><span class="fxc" aria-hidden="true"></span><button type="button" class="fxi" data-fx-info="' + e.e + '" aria-label="Details">i</button></div>';
+        return '<div class="fx' + (on ? ' on' : '') + '" data-e="' + e.e + '" role="checkbox" aria-checked="' + on + '" tabindex="0"><img src="' + (e.ph || 'img/' + e.id + '_0.jpg') + '" alt="" loading="lazy" width="64" height="48" draggable="false"><span class="fxn"><strong>' + esc(e.n) + '</strong><small>' + esc(gs) + ' · ' + esc(e.t) + (e.o ? ' · Optional' : ' · Main plan') + '</small></span><span class="fxc" aria-hidden="true"></span><button type="button" class="fxi" data-fx-info="' + e.e + '" aria-label="Details">i</button></div>';
       }
+      // the plan's exercises are all shown, the many extra ones a page at a time
+      var more = false;
+      function page(list) { var n = 0; return list.filter(function (e) { if (e.o < 2) return true; if (n++ < f.limit) return true; more = true; return false; }); }
       if (f.sel.length) {
-        html += m.prim.length ? '<h3 class="fch">' + T('Seedha in muscles ke exercise') + ' (' + m.prim.length + ')</h3>' + m.prim.map(row).join('') : '<p class="muted2">' + T('Is muscle ke liye koi exercise nahi mila.') + '</p>';
-        if (m.sec.length) html += '<h3 class="fch">' + T('Ye bhi madad karte hain') + ' (' + m.sec.length + ')</h3>' + m.sec.map(row).join('');
+        html += m.prim.length ? '<h3 class="fch">' + T('Seedha in muscles ke exercise') + ' (' + m.prim.length + ')</h3>' + page(m.prim).map(row).join('') : '<p class="muted2">' + T('Is muscle ke liye koi exercise nahi mila.') + '</p>';
+        if (m.sec.length) html += '<h3 class="fch">' + T('Ye bhi madad karte hain') + ' (' + m.sec.length + ')</h3>' + page(m.sec).map(row).join('');
+        if (more) html += '<button type="button" class="btns" data-fx-more>Aur dikhayein</button>';
       }
       el('list').innerHTML = html; el('hint').hidden = f.sel.length > 0;
       var n = f.picked.length; el('count').textContent = n ? n + ' ' + T('exercise chune') : '';
@@ -162,7 +166,8 @@
   document.addEventListener('click', function (e) {
     var t = e.target, b, rootEl = t.closest('[data-fcroot]'); if (!rootEl) return;
     var f = FOCI[rootEl.getAttribute('data-fcroot')]; if (!f) return;
-    if ((b = t.closest('[data-fg]'))) { f.toggleGroup(b.getAttribute('data-fg')); f.render(); return; }
+    if (t.closest('[data-fx-more]')) { f.limit += 30; f.render(); return; }
+    if ((b = t.closest('[data-fg]'))) { f.limit = 30; f.toggleGroup(b.getAttribute('data-fg')); f.render(); return; }
     if ((b = t.closest('[data-fp]'))) {
       var p = b.getAttribute('data-fp');
       if (p === 'clear') { f.sel = []; f.picked = []; }
@@ -171,7 +176,7 @@
     }
     if ((b = t.closest('[data-fx-info]'))) {
       var id = b.getAttribute('data-fx-info'), e0 = exById(id);
-      var jump = function () { GP.show('din-' + e0.d.toLowerCase(), true, true); setTimeout(function () { var el = document.getElementById(id), d = el && el.closest('details.opt'); if (d) d.open = true; if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80); };
+      var jump = function () { if (GP.jumpTo) GP.jumpTo(e0); else GP.show('din-' + e0.d.toLowerCase(), true, true); };
       if (f.P === 'fc') closeSheet('focus', jump); else jump();
       return;
     }
@@ -180,13 +185,15 @@
       if (!f.picked.length) { snack('Kam se kam 1 exercise chunein.', 'bad'); return; }
       var ids = f.picked.slice(), label = T('Muscle focus') + ' · ' + f.sel.map(gname).map(T).join(', ');
       if (f.mode === 'pick') { var cb = f.onPick; closeSheet('focus', function () { if (cb) cb(ids); }); }
-      else GP.workout.openList(ids, label);
+      else { if (GP.ensureCards) GP.ensureCards(ids); GP.workout.openList(ids, label); }
     }
   });
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('fx')) { e.preventDefault(); e.target.click(); } });
   ['ft', 'fc'].forEach(function (P) { var q = $('#' + P + '-q'); if (q) q.addEventListener('input', function () { FOCI[P].q = this.value.trim(); FOCI[P].render(); }); });
   FT.render();
   window.addEventListener('gp-lang', function () { FT.render(); });
+  // library.js adds the extra exercises here: they are optional exercises like the plan's own
+  GP.addExercises = function (list) { EX.push.apply(EX, list); FT.render(); if ($('#focus') && !$('#focus').hidden) FS.render(); };
 
   /* =================================================================== Din ka record */
   var rec = null;
@@ -202,12 +209,13 @@
     rec.energy = o.fe || 0; rec.sore = o.so != null ? o.so : -1; rec.note = o.nt || '';
     rec.water = o.water != null ? o.water : ''; rec.steps = o.steps != null ? o.steps : ''; rec.sleep = o.sleep != null ? o.sleep : ''; rec.weight = wl && wl.w != null ? wl.w : '';
   }
-  function openRecord(date) {
+  function startRecord(date) {   // every date gets its own planned (or already recorded) workout
     rec = { date: date, did: 'gym', type: null, items: [] };
-    var t = GP.plan.typeFor(new Date(date + 'T12:00:00'));
+    var tr = hget(date).tr, t = LABEL[tr] ? tr : GP.plan.typeFor(new Date(date + 'T12:00:00'));
     if (LABEL[t]) { rec.type = t; rec.items = itemsForDay(t); }
-    loadRecord(date); renderRecord(); $('#dr-msg').textContent = ''; openSheet('dayrec');
+    loadRecord(date); renderRecord();
   }
+  function openRecord(date) { startRecord(date); $('#dr-msg').textContent = ''; openSheet('dayrec'); }
   function renderRecord() {
     var r = rec, tdy = today(), minD = iso(addDays(new Date(), -30)), h = '';
     h += '<section class="mn-sec"><h3>Kis din ka record</h3><div class="two"><input type="date" id="dr-date" value="' + r.date + '" max="' + tdy + '" min="' + minD + '"><div class="mini2"><button type="button" data-dr-day="0" class="' + (r.date === tdy ? 'on' : '') + '">Aaj</button><button type="button" data-dr-day="-1" class="' + (r.date === iso(addDays(new Date(), -1)) ? 'on' : '') + '">Kal</button></div></div>' + (r.exists ? '<p class="muted2">' + esc(T('Is din ka workout pehle se record hai:')) + ' ' + esc(r.exists) + '. ' + esc(T('Naya save karne par update hoga.')) + '</p>' : '') + '</section>';
@@ -231,11 +239,11 @@
     var g = function (id) { var el = $(id); return el ? el.value : ''; };
     if ($('#dr-note')) rec.note = g('#dr-note'); rec.water = g('#dr-water'); rec.steps = g('#dr-steps'); rec.sleep = g('#dr-sleep'); rec.weight = g('#dr-weight');
   }
-  document.addEventListener('change', function (e) { if (e.target.id === 'dr-date' && rec) { pullInputs(); var v = e.target.value; if (v && v <= today()) { loadRecord(v); renderRecord(); } } });
+  document.addEventListener('change', function (e) { if (e.target.id === 'dr-date' && rec) { pullInputs(); var v = e.target.value; if (v && v <= today() && v !== rec.date) startRecord(v); } });
   document.addEventListener('click', function (e) {
     var t = e.target, b;
     if (!rec || !$('#dayrec') || $('#dayrec').hidden) return;
-    if ((b = t.closest('[data-dr-day]'))) { pullInputs(); loadRecord(iso(addDays(new Date(), +b.getAttribute('data-dr-day')))); renderRecord(); return; }
+    if ((b = t.closest('[data-dr-day]'))) { var dd = iso(addDays(new Date(), +b.getAttribute('data-dr-day'))); if (dd !== rec.date) startRecord(dd); return; }
     if ((b = t.closest('[data-dr-did]'))) { pullInputs(); rec.did = b.getAttribute('data-dr-did'); renderRecord(); return; }
     if ((b = t.closest('[data-dr-type]'))) {
       pullInputs(); var k = b.getAttribute('data-dr-type'); rec.type = k;
@@ -268,11 +276,11 @@
       });
       if (!total) { msg.textContent = T('Kam se kam ek exercise ke sets likhein, ya "Nahi kiya" chunein.'); msg.classList.add('bad'); return; }
       o.tr = r.type || 'F';
-      o.sets = total; o.pl = did; delete o.sk;
+      o.sets = total; o.pl = did; delete o.sk; delete o.q; delete o.qu;
       var planned = GP.plan.typeFor(new Date(k + 'T12:00:00'));
       if (CYCLEOK(o.tr) && planned !== o.tr) GP.plan.setAlt(k, o.tr);
     } else {
-      o.sk = 1; delete o.tr; delete o.sets; delete o.pl;
+      o.sk = 1; delete o.tr; delete o.sets; delete o.pl; delete o.q; delete o.qu;
       if (LABEL[GP.plan.typeFor(new Date(k + 'T12:00:00'))]) GP.plan.addMiss(k);
     }
     if (r.energy) o.fe = r.energy; if (r.sore >= 0) o.so = r.sore;
