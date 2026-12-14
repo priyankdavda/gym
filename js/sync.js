@@ -24,7 +24,9 @@
   since = +rawGet('gp-_since') || 0; offset = +rawGet('gp-_off') || 0; user = jparse(rawGet('gp-_user'), null); lastSync = +rawGet('gp-_last') || 0;
   function flushState() { clearTimeout(saveT); rawSet('gp-_ts', JSON.stringify(ts)); rawSet('gp-_dirty', JSON.stringify(dirty)); }
   function saveState() { clearTimeout(saveT); saveT = setTimeout(flushState, 300); }
-  function setUser(u) { user = u || null; if (user) rawSet('gp-_user', JSON.stringify(user)); else { rawRem('gp-_user'); since = 0; rawSet('gp-_since', '0'); } }
+  // gp-_owner = account whose data is in this browser. It stays when the session ends; only wipeLocal() removes it.
+  function keepUser() { rawSet('gp-_user', JSON.stringify(user)); if (user.id) rawSet('gp-_owner', String(user.id)); }
+  function setUser(u) { user = u || null; if (user) keepUser(); else { rawRem('gp-_user'); since = 0; rawSet('gp-_since', '0'); } }
 
   /* ---- remove everything of the app from this browser (logout, other account) ---- */
   function wipeLocal() {
@@ -99,9 +101,10 @@
   (function applyBoot() {
     var boot = window.__GP_BOOT;
     if (!boot || !boot.user || !boot.user.email) return;
-    var same = user && user.email === boot.user.email;
-    if (same && since) { user = boot.user; rawSet('gp-_user', JSON.stringify(user)); return; }
-    if (user && !same) { wipeLocal(); }   // another account was used on this browser: nothing of it stays
+    var owner = rawGet('gp-_owner');
+    var other = (owner && boot.user.id) ? owner !== String(boot.user.id) : !!(user && user.email !== boot.user.email);
+    if (!other && user && since) { user = boot.user; keepUser(); return; }
+    if (other) { wipeLocal(); }   // another account was used on this browser: nothing of it stays
     else if (!user) {
       // first login on this browser: keep what is already here (earlier tracking) and send it to the account
       for (var i = 0; i < LS.length; i++) { var lk = LS.key(i); if (eligible(lk)) { if (!ts[lk]) ts[lk] = 1; dirty[lk] = 1; } }
@@ -118,7 +121,7 @@
     } finally { applying = false; }
     user = boot.user; since = +boot.cursor || 0;
     if (boot.now) { offset = boot.now - Date.now(); rawSet('gp-_off', String(offset)); }
-    rawSet('gp-_user', JSON.stringify(user)); rawSet('gp-_since', String(since)); flushState();
+    keepUser(); rawSet('gp-_since', String(since)); flushState();
   })();
 
   /* ---- sync ---- */
@@ -147,7 +150,7 @@
       return applied;
     }).catch(function (e) {
       busy = false; lastErr = e;
-      if (e && e.status === 401) { setUser(null); reloadToLogin(); }
+      if (e && e.status === 401) { setUser(null); clearCaches().then(reloadToLogin); }
       emit('err', e); throw e;
     });
   }
@@ -159,7 +162,7 @@
   function init() {
     return api('me', {}).then(function (j) {
       apiOk = true; setUser(j.user); emit('me');
-      if (!user) { reloadToLogin(); return; }
+      if (!user) { clearCaches().then(reloadToLogin); return; }
       schedule(1200);
     }).catch(function (e) {
       apiOk = (e && e.code === 'noapi') ? false : (e && e.status ? true : null);
@@ -187,7 +190,11 @@
       var pending = whenIdle(10000).then(function () { return Object.keys(dirty).length ? sync().catch(function () {}) : null; });
       return pending.then(function () {
         if (!force && Object.keys(dirty).length) { var e = new Error('unsynced'); e.code = 'unsynced'; e.count = Object.keys(dirty).length; throw e; }
-        return api('logout', {}).catch(function () {});
+        return api('logout', {}).catch(function () {
+          var e2 = new Error('logout_failed'); e2.code = 'logout_failed';
+          e2.msg = 'Logout nahi hua: server tak pahunch nahi paye. Internet aane par dobara Logout dabayein.';
+          throw e2;
+        });
       }).then(leave);
     },
     setPin: function (pin, proof) { return api('set_pin', Object.assign({ pin: pin }, proof || {})).then(function (j) { if (user) { user.has_pin = true; rawSet('gp-_user', JSON.stringify(user)); } emit('me'); return j; }); },

@@ -172,7 +172,7 @@ try {
         // ------------------------------------------------------------ me
         case 'me':
             $u = gp_current_user($pdo);
-            out(200, ['user' => $u ? ['email' => $u['email'], 'has_pin' => $u['has_pin'], 'created_at' => $u['created_at'], 'last_login' => $u['last_login']] : null]);
+            out(200, ['user' => $u ? ['id' => $u['id'], 'email' => $u['email'], 'has_pin' => $u['has_pin'], 'created_at' => $u['created_at'], 'last_login' => $u['last_login']] : null]);
 
         // ------------------------------------------------------------ register
         case 'register':

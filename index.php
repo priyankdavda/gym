@@ -74,7 +74,7 @@ foreach ($st->fetchAll() as $r) {
 $st = $pdo->prepare('SELECT COALESCE(MAX(srv), 0) FROM user_kv WHERE user_id = ?');
 $st->execute([$user['id']]);
 $boot = [
-    'user'   => ['email' => $user['email'], 'has_pin' => $user['has_pin'], 'created_at' => $user['created_at'], 'last_login' => $user['last_login']],
+    'user'   => ['id' => $user['id'], 'email' => $user['email'], 'has_pin' => $user['has_pin'], 'created_at' => $user['created_at'], 'last_login' => $user['last_login']],
     'cursor' => (int) $st->fetchColumn(),
     'now'    => gp_now_ms(),
     'data'   => $data,

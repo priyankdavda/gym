@@ -3,12 +3,26 @@
    - everything is wiped on logout (sync.js calls caches.delete),
    - login/sync (api/) is never cached.
    Photos and diagrams are cache-first, CSS/JS network-first. Needs https (or localhost). */
-var CACHE = 'gym-plan-v11';
-var STATIC = ['css/style.css', 'js/sync.js', 'js/app.js', 'js/track.js', 'js/workout.js', 'js/dash.js', 'js/check.js', 'js/i18n.js', 'js/menu.js', 'js/extra.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+var CACHE = 'gym-plan-v12';
+var V = '?v=17';   // same number as in private/app.php and private/login.php
+var STATIC = ['css/style.css', 'js/i18n.js', 'js/sync.js', 'js/app.js', 'js/track.js', 'js/workout.js', 'js/dash.js', 'js/check.js', 'js/menu.js', 'js/extra.js']
+  .map(function (f) { return f + V; }).concat(['manifest.webmanifest', 'icons/icon-192.png']);
 var SHELL = 'app-shell';
 
+function keep(req, res) {   // only good replies: a saved 404/503 would stay broken
+  if (!res.ok) return;
+  var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); });
+}
+
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(STATIC); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(STATIC).then(function () {
+      // the page was loaded before this worker existed, so fetch a copy now: offline works after the first visit
+      return fetch('./', { credentials: 'same-origin', cache: 'no-store' }).then(function (res) {
+        if (res.ok && res.headers.get('X-GP-Auth') === '1') return c.put(SHELL, res);
+      }).catch(function () {});
+    });
+  }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -31,11 +45,11 @@ self.addEventListener('fetch', function (e) {
   }
   if (/\/(img|mus|icons)\//.test(url.pathname)) {
     e.respondWith(caches.match(req).then(function (hit) {
-      return hit || fetch(req).then(function (res) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); return res; });
+      return hit || fetch(req).then(function (res) { keep(req, res); return res; });
     }));
     return;
   }
   e.respondWith(fetch(req).then(function (res) {
-    var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); return res;
+    keep(req, res); return res;
   }).catch(function () { return caches.match(req); }));
 });

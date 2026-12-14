@@ -200,7 +200,8 @@
     'PIN galat hai.': ['Wrong PIN.', 'PIN गलत है।'], 'Password galat hai.': ['Wrong password.', 'पासवर्ड गलत है।'], 'Email ya password galat hai.': ['Wrong email or password.', 'ईमेल या पासवर्ड गलत है।'], 'Bahut zyada galat koshish. 15 minute baad try karein.': ['Too many wrong attempts. Try again in 15 minutes.', 'बहुत ज़्यादा गलत कोशिशें। 15 मिनट बाद कोशिश करें।'],
     'Pehle login karein.': ['Please log in first.', 'पहले लॉगिन करें।'], 'Ye PIN pehle se kisi aur account mein hai. Doosra PIN rakhein.': ['This PIN is already used by another account. Choose a different one.', 'यह PIN पहले से किसी और अकाउंट में है। दूसरा PIN रखें।'],
     'Email sahi nahi lag raha.': ['That email does not look right.', 'ईमेल सही नहीं लग रहा।'], 'Abhi ka PIN galat hai.': ['The current PIN is wrong.', 'अभी का PIN गलत है।'], 'PIN poora daalein.': ['Enter the full PIN.', 'पूरा PIN डालें।'], 'Ho gaya...': ['Done...', 'हो गया...'], 'Email daalein.': ['Enter your email.', 'ईमेल डालें।'],
-    'Server abhi jawab nahi de raha. Thodi der baad try karein.': ['The server is not responding. Please try again shortly.', 'सर्वर अभी जवाब नहीं दे रहा। थोड़ी देर बाद कोशिश करें।'], 'Naya data aaya.': ['New data arrived.', 'नया डेटा आया।']
+    'Server abhi jawab nahi de raha. Thodi der baad try karein.': ['The server is not responding. Please try again shortly.', 'सर्वर अभी जवाब नहीं दे रहा। थोड़ी देर बाद कोशिश करें।'], 'Naya data aaya.': ['New data arrived.', 'नया डेटा आया।'],
+    'Logout nahi hua: server tak pahunch nahi paye. Internet aane par dobara Logout dabayein.': ['Not logged out: the server could not be reached. Tap Log out again once you are online.', 'लॉग आउट नहीं हुआ: सर्वर तक नहीं पहुँच पाए। इंटरनेट आने पर दोबारा लॉग आउट दबाएँ।']
   };
   var P = [   /* patterns for text with numbers: [regex, [en, hi]] ($1 $2 are kept) */
     [/^Set (\d+) ho gaya ✓$/, ['Set $1 done ✓', 'सेट $1 पूरा ✓']],

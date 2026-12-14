@@ -8,7 +8,8 @@
   function jset(k, v) { store(k, JSON.stringify(v)); }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function nice(s) { var d = parse(s); return d.getDate() + ' ' + MON[d.getMonth()]; }
+  function isDay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s); }
+  function nice(s) { var d = isDay(s) ? parse(s) : null; return d ? d.getDate() + ' ' + MON[d.getMonth()] : '?'; }
   function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; }
   function sum(a) { return (a || []).reduce(function (x, y) { return x + y; }, 0); }
   function fmt1(n) { return (Math.round(n * 10) / 10).toString(); }
@@ -86,7 +87,7 @@
   }
 
   /* ======================= weight and waist log ======================= */
-  function getLog() { return jget('gp-log', []).filter(function (e) { return e && e.d; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }); }
+  function getLog() { var a = jget('gp-log', []); return (Array.isArray(a) ? a : []).filter(function (e) { return e && isDay(e.d); }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }); }
   function advice(pts) {
     var last = pts[pts.length - 1], first = pts[0], spanAll = (last.t - first.t) / 864e5;
     if (spanAll < 7) return 'Speed batane ke liye kam se kam 1 hafte ki entries chahiye.';
@@ -279,7 +280,7 @@
   }
 
   /* ======================= warm-up / cool-down player ======================= */
-  var wu = $('#wu'), WU = {}, wst = null, wtm = null, wimg = null, ctx = null;
+  var wu = $('#wu'), WU = {}, wst = null, wtm = null;
   try { WU = JSON.parse($('#wu-data').textContent); } catch (e) {}
   function mm(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
   function wuShow() {
@@ -287,8 +288,7 @@
     $('#wu-n').textContent = (wst.i + 1) + ' / ' + wst.list.length;
     $('#wu-name').textContent = m.name; $('#wu-cue').textContent = m.cue;
     var nx = wst.list[wst.i + 1]; $('#wu-next').textContent = nx ? 'Agla: ' + nx.name + ' (' + nx.secs + ' sec)' : 'Ye aakhri hai.';
-    var im = $('#wu-img'), f = 0; im.src = 'img/' + m.id + '_0.jpg'; im.alt = m.name;
-    clearInterval(wimg); wimg = setInterval(function () { f = 1 - f; im.src = 'img/' + m.id + '_' + f + '.jpg'; }, 1100);
+    var im = $('#wu-img'); im.src = 'img/' + m.id + '_0.jpg'; im.alt = m.name;
     wst.left = m.secs; wst.end = Date.now() + m.secs * 1000; wst.paused = false; $('#wu-pause').textContent = 'Pause';
     wuTick();
   }
@@ -300,7 +300,7 @@
   }
   function wuNext(auto) { if (auto) GP.beep(); if (wst.i >= wst.list.length - 1) { wuDone(); return; } wst.i++; wuShow(); }
   function wuDone() {
-    clearInterval(wtm); clearInterval(wimg);
+    clearInterval(wtm);
     $('#wu-name').textContent = 'Ho gaya!';
     $('#wu-cue').textContent = wst.kind === 'warm' ? 'Warm-up poora. Ab pehle exercise ka halka set karein.' : 'Cool-down poora. Pani piyein aur protein lena na bhoolein.';
     $('#wu-time').textContent = '✓'; $('#wu-bar').style.width = '100%'; $('#wu-next').textContent = '';
@@ -312,7 +312,7 @@
     $('#wu-t').textContent = kind === 'warm' ? 'Warm-up' : 'Cool-down';
     wu.hidden = false; document.body.classList.add('noscroll');
     GP.keepAwake();
-    GP.openOv('wu', function () { clearInterval(wtm); clearInterval(wimg); wst = null; wu.hidden = true; document.body.classList.remove('noscroll'); });
+    GP.openOv('wu', function () { clearInterval(wtm); wst = null; wu.hidden = true; document.body.classList.remove('noscroll'); });
     clearInterval(wtm); wtm = setInterval(function () { if (wst) wuTick(); }, 200);
     wuShow();
   }
@@ -449,7 +449,7 @@
 
   /* ======================= init ======================= */
   applyProfile(); renderHabits(); renderLog(); calcInit(); histInit(); renderVolume(); acctInit();
-  window.addEventListener('focus', function () { if (selDate === todayIso()) renderHabits(); renderVolume(); });
+  window.addEventListener('focus', function () { if (selDate === todayIso()) renderHabits(); renderVolume(); renderLog(); });
   GP.onShowTrack = function () { renderHabits(); renderVolume(); renderAcct(); };
   GP.stats = { streak: streak, hget: hget, sum: sum, proteinTarget: proteinTarget, getLog: getLog, TARGET: TARGET };
 })();

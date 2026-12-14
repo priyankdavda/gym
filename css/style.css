@@ -1476,3 +1476,18 @@ label.pillf input { width: auto; flex: 1 1 auto; height: auto; }
 :root:not([data-theme="light"]) .dday.ok { background: rgba(98, 211, 145, .16); }
 
 }
+
+/* Login on phone-height screens: smaller header, keypad sized so that 0 and the arrow stay visible */
+@media (max-height: 1000px) {
+  body.loginpage { padding-block: 10px 16px; }
+  .loginwrap { margin-top: 0; gap: 10px; }
+  .loginhead { gap: 2px; padding-top: 0; }
+  .loginhead .logo { width: 52px; height: 52px; border-radius: 15px; }
+  .loginhead h1 { font-size: 1.6rem; }
+  .loginpanel { padding: 16px; gap: 10px; }
+  .pinwrap { gap: 10px; }
+  .keypad { width: 100%; max-width: clamp(180px, calc((100vh - 380px) * .75), 320px); margin: 0 auto; gap: 10px; }
+}
+@media (max-height: 740px) {
+  .loginhead .logo, .loginhead .muted2 { display: none; }
+}

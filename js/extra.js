@@ -41,7 +41,7 @@
   }
   function setWeight(date, w) {
     var log = GP.jget('gp-log', []); log = Array.isArray(log) ? log : [];
-    var cur = log.filter(function (x) { return x.d === date; })[0];
+    var cur = log.filter(function (x) { return x && x.d === date; })[0];
     if (!cur) { cur = { d: date, w: null, c: null }; log.push(cur); }
     cur.w = w; GP.store('gp-log', JSON.stringify(log));
   }
