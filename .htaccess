@@ -1,0 +1,38 @@
+# Gym Plan site settings (Apache / LiteSpeed)
+# Agar is folder mein pehle se .htaccess hai to isse replace mat karein, neeche ki lines usme jod dein.
+
+AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Purana bina-login wala index.html kabhi na dikhe (agar server par reh gaya ho)
+RewriteRule ^index\.html$ index.php [L,R=301]
+# HTTP se HTTPS par bhejo (offline mode, "Add to Home Screen" aur safe login ke liye zaroori).
+# Agar "too many redirects" error aaye to neeche ki 3 lines hata dein.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Photos aur diagrams browser mein 1 saal tak save rahein (tez load).
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+# CSS, JS har baar check ho (update turant dikhe).
+<IfModule mod_headers.c>
+<FilesMatch "\.(css|js|webmanifest)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+
+Options -Indexes
+
+# BEGIN MilesWeb-ErrorPages
+ErrorDocument 503 /error_pages/503.html
+# END MilesWeb-ErrorPages

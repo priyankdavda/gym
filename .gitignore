@@ -1,0 +1,5 @@
+# Database password wali file (sample file: api/config.sample.php)
+api/config.php
+
+# Zip ke andar bhi config.php hai
+*.zip
