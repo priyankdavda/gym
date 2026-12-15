@@ -1,5 +1,7 @@
 /* Body map for the Body tab: front and back figures; every muscle is a tappable shape.
-   Shapes are drawn for the left half only and mirrored for the right half. */
+   Drawn by hand for this app (no outside artwork). Shapes are drawn for the left half only and mirrored for the right half.
+   In the Body tab every muscle has its own soft colour so the parts can be told apart at a glance (colours are in css/style.css);
+   in the small diagrams of an exercise only the working muscles are coloured. */
 (function () {
   'use strict';
   var GP = window.GP; if (!GP) return;
@@ -8,53 +10,85 @@
     abdominals: 'Pet', lats: 'Lats', 'middle back': 'Beech ki peeth', 'lower back': 'Kamar', glutes: 'Glutes',
     quadriceps: 'Aage ki jaanghein', hamstrings: 'Peeche ki jaanghein', adductors: 'Andar ki jaangh', abductors: 'Bahar ka hip', calves: 'Pindliyan'
   };
-  var OUTLINE = 'M100 66 L88 70 C76 76 58 74 50 84 C42 92 42 104 42 116 C40 134 35 148 33 162 C29 178 25 192 23 206 C20 216 15 222 14 232 C13 242 18 246 23 241 L29 233 L31 242 C36 240 37 230 35 221 C41 208 47 194 51 181 C56 170 58 160 59 148 L65 122 C66 142 71 156 72 172 C73 186 68 198 66 212 C62 234 61 254 63 276 C65 292 68 302 70 312 C67 326 65 344 69 362 C73 382 77 398 79 408 C77 416 70 422 72 429 C77 434 90 433 93 429 L93 410 C95 392 97 372 96 352 C96 336 93 322 94 312 C96 296 98 276 99 254 L100 234 Z';
-  var SHOULDER = 'M66 79 C53 80 45 91 45 106 C45 112 47 117 51 118 C57 111 62 101 70 94 C76 88 76 81 66 79 Z';
-  var FOREARM = 'M43 161 C49 157 57 161 55 172 C51 189 43 205 35 220 C29 222 26 219 27 212 C30 195 35 177 43 161 Z';
+  /* silhouette of the left half (head is drawn apart) */
+  var OUTLINE = 'M100 47 L89 49 L89 63 L90 69 C80 73 68 75 58 80 C47 85 42 94 42 106 C40 124 36 142 34 158 C31 176 27 192 25 207 C22 219 17 227 16 238 C15 247 18 254 23 255 C27 256 29 252 29 247 C30 252 34 255 37 251 C40 246 38 236 38 228 C44 214 49 199 52 184 C56 172 59 161 60 149 L63 126 C64 145 68 160 70 174 C72 188 71 201 69 213 C64 233 62 253 64 275 C66 293 69 309 71 325 C68 339 66 357 70 375 C73 391 77 402 79 412 C77 420 71 426 73 432 C79 437 91 436 94 432 L94 413 C96 395 98 375 97 355 C97 339 94 325 95 313 C97 297 99 277 100 255';   // left open: the fill closes itself, so no line is drawn down the middle
+  var SHOULDER = 'M64 82 C52 82 44 92 44 106 C44 115 46 121 51 123 C57 114 61 104 69 97 C76 91 77 84 64 82 Z';
+  var FOREARM = 'M42 166 C49 161 58 165 56 177 C52 195 44 211 36 225 C30 227 26 223 27 216 C30 199 35 182 42 166 Z';
   var FRONT = [
-    ['neck', 'M90 56 L99 58 L99 74 L90 70 Z'],
-    ['traps', 'M88 71 L78 77 L97 78 L98 75 Z'],
+    ['neck', 'M91 58 L99 59 L99 77 L93 76 C89 73 87 69 87 64 Z'],
+    ['traps', 'M88 71 C80 74 70 76 61 80 C66 84 74 86 82 86 C88 83 92 80 94 77 Z'],
     ['shoulders', SHOULDER],
-    ['chest', 'M74 85 C82 79 93 80 99 83 L99 118 C91 126 76 125 69 115 C67 104 69 93 74 85 Z'],
-    ['biceps', 'M52 121 C58 114 65 117 63 129 C61 142 56 154 50 158 C44 156 43 146 45 136 C46 129 48 125 52 121 Z'],
+    ['chest', 'M72 88 C80 83 91 84 99 87 L99 123 C91 131 78 130 69 121 C66 110 67 97 72 88 Z'],
+    ['biceps', 'M52 126 C59 119 67 123 65 135 C63 148 58 158 51 162 C45 160 43 150 45 140 C46 133 48 129 52 126 Z'],
     ['forearms', FOREARM],
-    ['abdominals', 'M84 127 L99 127 L99 204 C92 206 86 200 84 192 Z'],
-    ['abdominals', 'M72 124 C74 129 79 133 82 136 L82 188 C78 184 75 177 74 171 C73 156 70 138 72 124 Z'],
-    ['abductors', 'M70 194 C75 199 79 205 79 212 C74 226 69 236 65 242 C65 226 66 209 70 194 Z'],
-    ['quadriceps', 'M80 213 C87 216 92 228 92 242 C93 266 92 291 88 306 C83 313 76 310 72 302 C66 282 64 256 68 241 C72 229 76 219 80 213 Z'],
-    ['adductors', 'M84 209 C91 211 98 219 99 228 L97 253 C96 262 95 268 94 271 C93 250 91 231 84 209 Z'],
-    ['calves', 'M72 323 C78 316 89 318 91 327 C93 345 91 364 88 382 C84 387 80 385 78 378 C72 362 68 341 72 323 Z']
+    ['abdominals', 'M86 131 L99 130 L99 207 C92 209 87 203 85 195 Z'],
+    ['abdominals', 'M71 128 C74 133 79 137 83 140 L83 192 C78 188 74 181 73 174 C72 158 69 142 71 128 Z'],
+    ['abductors', 'M69 197 C75 202 79 208 79 215 C74 229 69 239 65 245 C64 229 65 212 69 197 Z'],
+    ['quadriceps', 'M80 216 C88 219 93 231 93 245 C94 269 93 294 89 309 C84 316 77 313 73 305 C66 285 64 259 68 244 C72 232 76 222 80 216 Z'],
+    ['adductors', 'M85 212 C92 214 99 222 100 231 L98 256 C97 265 96 271 95 274 C94 253 92 234 85 212 Z'],
+    ['calves', 'M73 326 C79 319 90 321 92 330 C94 348 92 367 89 385 C85 390 81 388 79 381 C73 365 69 344 73 326 Z']
   ];
   var BACK = [
-    ['neck', 'M91 55 L99 55 L99 66 L91 67 Z'],
-    ['traps', 'M99 66 L89 71 C81 76 72 79 66 80 C77 84 87 92 92 103 L99 124 Z'],
+    ['neck', 'M91 56 L99 56 L99 67 L91 68 Z'],
+    ['traps', 'M99 67 L89 72 C81 77 72 80 66 81 C77 85 87 93 92 104 L99 126 Z'],
     ['shoulders', SHOULDER],
-    ['triceps', 'M52 121 C59 114 66 119 63 131 C61 144 55 154 50 158 C44 154 43 144 45 134 C46 128 49 124 52 121 Z'],
+    ['triceps', 'M52 126 C60 119 67 124 64 136 C62 149 56 159 51 162 C45 158 43 148 45 138 C46 132 49 128 52 126 Z'],
     ['forearms', FOREARM],
-    ['middle back', 'M99 127 L91 105 C86 97 80 92 74 91 C72 102 77 115 85 129 L99 156 Z'],
-    ['lats', 'M71 97 C70 108 68 113 66 117 C68 135 72 151 76 165 C82 170 91 168 97 161 C89 148 80 133 76 120 C73 112 71 105 71 97 Z'],
-    ['lower back', 'M99 161 C92 168 85 171 78 171 L77 190 C83 196 92 197 99 194 Z'],
-    ['abductors', 'M73 192 C68 199 66 209 66 220 C70 213 76 204 84 198 Z'],
-    ['glutes', 'M99 199 C90 196 80 199 74 207 C66 218 64 236 70 245 C80 251 93 247 99 237 Z'],
-    ['hamstrings', 'M70 251 C80 255 92 251 98 245 C97 268 93 291 90 306 C84 311 76 309 72 301 C67 285 66 267 70 251 Z'],
-    ['calves', 'M72 319 C78 312 90 314 92 325 C94 340 92 355 88 367 C84 373 80 372 77 366 C70 352 68 335 72 319 Z']
+    ['middle back', 'M99 126 L92 108 C87 100 81 95 75 94 C73 104 76 114 82 124 C87 132 93 144 99 158 Z'],
+    ['lats', 'M67 113 C75 119 88 139 99 163 L99 175 C92 179 85 182 79 184 C76 187 74 189 72 191 C72 177 69 162 66 146 C65 133 65 121 67 113 Z'],
+    ['lower back', 'M99 178 C92 181 85 184 79 186 L78 195 C84 200 92 201 99 200 Z'],
+    ['abductors', 'M73 193 C68 200 66 210 66 221 C70 214 76 205 84 199 Z'],
+    ['glutes', 'M99 203 C90 200 80 203 74 210 C66 220 64 237 70 246 C80 252 93 248 99 238 Z'],
+    ['hamstrings', 'M70 252 C80 256 92 252 98 246 C97 269 93 292 90 307 C84 312 76 310 72 302 C67 286 66 268 70 252 Z'],
+    ['calves', 'M72 320 C78 313 90 315 92 326 C94 341 92 356 88 368 C84 374 80 373 77 367 C70 353 68 336 72 320 Z']
   ];
+  /* thin lines that only make the picture look like a body (not tappable) */
+  var FRONT_LINES = 'M99 88 L99 124 M99 130 L99 207 M86 150 L99 150 M85 168 L99 168 M85 186 L99 186 M90 132 C94 138 96 144 99 146 M70 100 C75 104 82 106 88 104 M64 112 C62 120 62 126 64 133 M83 232 C80 250 78 268 80 292 M74 236 C72 254 72 272 76 296';
+  var BACK_LINES = 'M99 62 L99 200 M82 104 C86 114 92 124 97 134 M72 126 C78 140 86 152 94 162 M70 150 C73 162 75 172 78 180 M66 112 C64 121 64 130 66 138 M99 246 L99 304 M96 262 C92 254 84 252 76 254 M85 330 C84 346 84 358 86 368';
 
-  function figure(parts, label, o) {
+  var view = 'front';
+  function figure(parts, label, o, key, lines) {
     var half = '<path class="bskin" d="' + OUTLINE + '"/>' + parts.map(function (p) {
       var m = p[0], cls = 'bmus';
       if (o.selected && o.selected.indexOf(m) >= 0) cls += ' on';
       if (o.main && o.main.indexOf(m) >= 0) cls += ' main';
       else if (o.help && o.help.indexOf(m) >= 0) cls += ' help';
-      return '<path class="' + cls + '"' + (o.tap ? ' data-bm="' + m + '"' : '') + ' d="' + p[1] + '"/>';
-    }).join('');
-    return '<figure><svg viewBox="0 0 200 440" role="img" aria-label="' + label + '"><ellipse class="bskin" cx="100" cy="34" rx="19" ry="25"/>' +
+      return '<path class="' + cls + '" data-m="' + m + '"' + (o.tap ? ' data-bm="' + m + '" role="button" tabindex="0" aria-label="' + (NAMES[m] || m) + '"' : '') + ' d="' + p[1] + '"/>';
+    }).join('') + '<path class="bline" d="' + lines + '"/>';
+    return '<figure class="' + key + '"><svg viewBox="6 0 188 440" role="img" aria-label="' + label + '"><ellipse class="bskin" cx="100" cy="31" rx="17" ry="24"/>' +
       '<g>' + half + '</g><g transform="translate(200 0) scale(-1 1)">' + half + '</g></svg><figcaption>' + label + '</figcaption></figure>';
   }
 
   GP.bodymap = {
     names: NAMES,
-    /* o: {selected: [muscles], tap: true} or {main: [..], help: [..], small: true} */
-    html: function (o) { o = o || {}; return '<div class="bodymap' + (o.small ? ' small' : '') + '">' + figure(FRONT, 'Saamne', o) + figure(BACK, 'Peeche', o) + '</div>'; }
+    view: function () { return view; },
+    /* a muscle that is only on the other side: turn the figure round (phone shows one side at a time) */
+    reveal: function (m) {
+      var on = function (parts) { return parts.some(function (p) { return p[0] === m; }); };
+      if (view === 'front' && !on(FRONT) && on(BACK)) view = 'back';
+      else if (view === 'back' && !on(BACK) && on(FRONT)) view = 'front';
+    },
+    /* o: {selected: [muscles], tap: true} for the Body tab, or {main: [..], help: [..], small: true} for an exercise */
+    html: function (o) {
+      o = o || {};
+      var tog = o.tap ? '<div class="bmtog" role="group" aria-label="Body ki taraf">' + [['front', 'Saamne'], ['back', 'Peeche']].map(function (x) {
+        return '<button type="button" data-bm-view="' + x[0] + '" aria-pressed="' + (view === x[0]) + '">' + x[1] + '</button>';
+      }).join('') + '</div>' : '';
+      return tog + '<div class="bodymap' + (o.small ? ' small' : '') + (o.tap ? ' pick' : '') + (o.selected && o.selected.length ? ' has-sel' : '') + '" data-view="' + view + '">' + figure(FRONT, 'Saamne', o, 'front', FRONT_LINES) + figure(BACK, 'Peeche', o, 'back', BACK_LINES) + '</div>';
+    }
   };
+
+  /* Saamne / Peeche buttons (shown on a phone, where one figure at a time is bigger and easier to tap) */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-bm-view]') : null; if (!b) return;
+    view = b.getAttribute('data-bm-view') === 'back' ? 'back' : 'front';
+    Array.prototype.forEach.call(document.querySelectorAll('.bodymap.pick'), function (el) { el.setAttribute('data-view', view); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bm-view]'), function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-bm-view') === view ? 'true' : 'false'); });
+  });
+  /* keyboard: Enter or Space on a focused muscle taps it */
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.hasAttribute('data-bm')) {
+      e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+  });
 })();

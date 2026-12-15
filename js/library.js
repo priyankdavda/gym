@@ -270,6 +270,7 @@
   // one muscle at a time, and go straight to its list (on a phone it is below the figures)
   function toggle(m) {
     sel = sel[0] === m ? [] : [m];
+    if (sel.length) B.reveal(m);   // a muscle that is only on the back: turn the figure round
     q = ''; $('#bd-q').value = '';
     limit = 30; renderPick(); renderList();
     if (sel.length) $('#bd-res').scrollIntoView({ block: 'start', behavior: scrollBehavior() });

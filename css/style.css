@@ -1498,17 +1498,50 @@ label.pillf input { width: auto; flex: 1 1 auto; height: auto; }
 .cd.wk:not(.tr)::after { content: ""; position: absolute; right: 5px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: #0a84ff; }
 
 /* ---- Body tab: tap a muscle, see its exercises ---- */
-.bodymap { display: flex; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+/* BM-START body figure */
+.bodymap { display: flex; justify-content: center; gap: 8px; margin: 4px 0 10px; }
 .bodymap figure { margin: 0; flex: 1; max-width: 210px; text-align: center; }
-.bodymap svg { width: 100%; height: auto; }
-.bodymap figcaption { font-size: .74rem; font-weight: 700; color: var(--muted); }
+.bodymap.pick { background: var(--surface); border-radius: 22px; padding: 14px 8px 10px; }   /* a solid plate, so the colours are not tinted by the glow behind */
+.bodymap.pick figure { max-width: 300px; }
+.bodymap svg { width: 100%; height: auto; display: block; }
+.bodymap figcaption { font-size: .8rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
 .bodymap.small figure { max-width: 110px; }
-.bskin { fill: rgba(140, 140, 160, .22); }
-.bmus { fill: rgba(140, 140, 160, .55); stroke: rgba(255, 255, 255, .5); stroke-width: 1; }
-.bmus[data-bm] { cursor: pointer; }
-.bmus.on { fill: #f16001; }
+.bskin { fill: rgba(140, 140, 160, .2); stroke: rgba(140, 140, 160, .55); stroke-width: 1; }
+.bmus { fill: rgba(140, 140, 160, .5); stroke: rgba(12, 12, 24, .6); stroke-width: .9; stroke-linejoin: round; transition: fill .15s, opacity .15s; }
+.bline { fill: none; stroke: rgba(12, 12, 24, .32); stroke-width: .8; stroke-linecap: round; pointer-events: none; }
+.bmus[data-bm] { cursor: pointer; outline: none; }
+.bodymap.pick .bmus[data-m="chest"] { fill: hsl(215 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="shoulders"] { fill: hsl(262 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="biceps"] { fill: hsl(188 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="triceps"] { fill: hsl(350 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="forearms"] { fill: hsl(160 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="abdominals"] { fill: hsl(150 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="neck"] { fill: hsl(238 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="traps"] { fill: hsl(312 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="lats"] { fill: hsl(205 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="middle back"] { fill: hsl(88 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="lower back"] { fill: hsl(42 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="glutes"] { fill: hsl(332 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="quadriceps"] { fill: hsl(100 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="hamstrings"] { fill: hsl(228 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="adductors"] { fill: hsl(175 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="abductors"] { fill: hsl(285 48% 56% / .88); }
+.bodymap.pick .bmus[data-m="calves"] { fill: hsl(195 48% 56% / .88); }
+.bodymap.pick .bmus[data-bm]:hover { filter: brightness(1.22); }
+.bodymap.pick .bmus[data-bm]:focus-visible { stroke: #fff; stroke-width: 1.6; }
+.bodymap.pick.has-sel .bmus:not(.on) { opacity: .55; }
+.bodymap.pick .bmus.on, .bmus.on { fill: #ff5a1f; stroke: #fff; stroke-width: 1.3; filter: drop-shadow(0 0 4px rgba(255, 90, 31, .85)); opacity: 1; }
 .bmus.main { fill: #e0342c; }
 .bmus.help { fill: #ff9f43; }
+.bmtog { display: none; justify-content: center; gap: 6px; margin: 2px 0 8px; }
+.bmtog button { font-size: .92rem; font-weight: 600; color: var(--fg); background: var(--tile); border: 0; padding: 9px 22px; border-radius: 980px; cursor: pointer; min-height: 40px; }
+.bmtog button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+@media (max-width: 640px) {
+  .bmtog { display: flex; }
+  .bodymap.pick figure { max-width: 330px; }
+  .bodymap.pick[data-view="front"] figure.back, .bodymap.pick[data-view="back"] figure.front { display: none; }
+}
+/* BM-END */
 #bd-chips, #bd-eq { margin-bottom: 8px; }
 .fx.bdx { grid-template-columns: 64px minmax(0, 1fr) auto; }
 .bd-name { display: flex; flex-direction: column; min-width: 0; min-height: 44px; justify-content: center; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
