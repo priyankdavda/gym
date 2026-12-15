@@ -84,7 +84,7 @@
       '<p class="hist" aria-live="polite"></p><p class="wup"></p></div>' +
       '<details class="sec" open><summary>Muscle diagram</summary>' + B.html({ main: e.m, help: e.m2, small: true }) +
       '<div class="muscles"><div class="mrow"><span class="ml">Mukhya (laal)</span>' + e.m.map(function (m) { return '<span class="mchip p">' + esc(B.names[m] || m) + '</span>'; }).join('') + '</div>' +
-      (e.m2.length ? '<div class="mrow"><span class="ml">Madad (narangi)</span>' + e.m2.map(function (m) { return '<span class="mchip s">' + esc(B.names[m] || m) + '</span>'; }).join('') + '</div>' : '') + '</div></details>' +
+      (e.m2.length ? '<div class="mrow"><span class="ml">Madad (hara)</span>' + e.m2.map(function (m) { return '<span class="mchip s">' + esc(B.names[m] || m) + '</span>'; }).join('') + '</div>' : '') + '</div></details>' +
       (e.i.length ? '<details class="sec"><summary>Steps</summary><ol class="steps" lang="en">' + e.i.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>' : '') +
       '</div></article>';
     el = box.firstChild;
@@ -217,6 +217,7 @@
     var box = $('#bd-list'); if (!box || !LIB) return;
     var title = $('#bd-title'), name = q ? T('Search') : sel.length ? mnames(sel) : T('Muscle chunein');
     title.textContent = name;
+    $('#bd-res').classList.toggle('idle', !sel.length && !q);   // nothing chosen yet: hide the filters
     if (!sel.length && !q) { box.innerHTML = '<p class="muted2">Body par muscle chhuein, uski exercise yahan aa jayengi.</p>'; return; }
     // one list: the plan's exercises on top, then all the others
     var rank = function (e) { var p = planOf(e.id); return p ? p.o : 2; };
@@ -233,9 +234,13 @@
     $('#bd-bar').classList.toggle('has', n > 0);
   }
   function renderPick() {
+    var rows = ['#bd-chips', '#bd-eq'].map(function (s) { var r = $(s); return r ? r.scrollLeft : 0; });   // the chip rows swipe sideways: keep their place
     $('#bd-map').innerHTML = B.html({ selected: sel, tap: true });
     $('#bd-chips').innerHTML = Object.keys(B.names).map(function (m) { return '<button type="button" data-bd-m="' + m + '" aria-pressed="' + (sel.indexOf(m) >= 0) + '">' + B.names[m] + '</button>'; }).join('');
     $('#bd-eq').innerHTML = EQ.map(function (x) { return '<button type="button" data-bd-eq="' + x[0] + '" aria-pressed="' + (eq === x[0]) + '">' + x[1] + '</button>'; }).join('');
+    ['#bd-chips', '#bd-eq'].forEach(function (s, i) { var r = $(s); if (r) r.scrollLeft = rows[i]; });
+    var on = $('#bd-chips [aria-pressed="true"]');   // a muscle picked on the figure: show its chip too
+    if (on) { var c = $('#bd-chips'), x = on.offsetLeft - (c.clientWidth - on.offsetWidth) / 2; if (c.scrollWidth > c.clientWidth && (on.offsetLeft < c.scrollLeft + 8 || on.offsetLeft + on.offsetWidth > c.scrollLeft + c.clientWidth - 40)) c.scrollLeft = Math.max(0, x); }
   }
   function render() {
     renderPick(); renderBar();

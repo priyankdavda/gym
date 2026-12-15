@@ -15,7 +15,7 @@
     if (t !== 'light' && t !== 'dark') t = 'auto';
     if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', (t === 'dark' || (t === 'auto' && mq && mq.matches)) ? '#0a0a0a' : '#f7f6f4');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', (t === 'dark' || (t === 'auto' && mq && mq.matches)) ? '#0a0a0a' : '#f3f6ee');
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-theme-set]'); if (!b) return;

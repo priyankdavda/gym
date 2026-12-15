@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@600;700&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body class="loginpage">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".42" stop-color="#7a0500"/><stop offset=".72" stop-color="#c10801"/><stop offset="1" stop-color="#f16001"/></linearGradient>
+  <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".42" stop-color="#264d00"/><stop offset=".72" stop-color="#3f8a00"/><stop offset="1" stop-color="#a6f23a"/></linearGradient>
   <filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
   <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14.4" fill="url(#gLogo)"/><g transform="rotate(35 32 32)" fill="#fff"><rect x="12.2" y="29.6" width="39.6" height="4.8" rx="1.9"/><rect x="15.2" y="19.2" width="6.1" height="25.6" rx="2.6"/><rect x="42.7" y="19.2" width="6.1" height="25.6" rx="2.6"/><rect x="9.4" y="22.7" width="4.5" height="18.6" rx="2"/><rect x="50.1" y="22.7" width="4.5" height="18.6" rx="2"/><rect x="6.5" y="27.5" width="2.9" height="9" rx="1.3"/><rect x="54.6" y="27.5" width="2.9" height="9" rx="1.3"/></g></symbol>
 </defs></svg>
@@ -90,7 +90,7 @@
   </div>
 </main>
 <script type="application/json" id="login-cfg"><?= json_encode($loginCfg) ?></script>
-<script src="js/i18n.js?v=23"></script>
-<script src="js/login.js?v=23"></script>
+<script src="js/i18n.js?v=27"></script>
+<script src="js/login.js?v=27"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
 <main class="wrap">
@@ -182,8 +182,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -224,8 +224,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -267,7 +267,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -309,7 +309,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -351,7 +351,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -393,7 +393,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -438,7 +438,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -479,8 +479,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -521,8 +521,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/4_sec.svg" alt=""><img src="mus/2_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Isme triceps aur seena dono kaam karte hain. Bench na ho to ye acha vikalp hai.</p>
         </div>
       </div>
@@ -563,8 +563,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/4_sec.svg" alt=""><img src="mus/2_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -605,8 +605,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/12_sec.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -648,7 +648,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -689,8 +689,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/4_sec.svg" alt=""><img src="mus/2_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -732,7 +732,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -773,8 +773,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/6_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -815,8 +815,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -857,8 +857,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/4_sec.svg" alt=""><img src="mus/2_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Triceps</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Seena (Chest)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Kandhe ke aage ke jod mein dard ho to ye exercise na karein.</p>
         </div>
       </div>
@@ -899,8 +899,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -941,8 +941,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_sec.svg" alt=""><img src="mus/4_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Seena (Chest)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -996,8 +996,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/9_sec.svg" alt=""><img src="mus/12_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Lats (peeth ki chaudai)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Beech ki peeth</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Beech ki peeth</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1038,8 +1038,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/12_sec.svg" alt=""><img src="mus/9_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Beech ki peeth</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Beech ki peeth ko diagram mein traps ke hisse se dikhaya hai.</p>
         </div>
       </div>
@@ -1080,8 +1080,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/12_sec.svg" alt=""><img src="mus/9_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Beech ki peeth</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Beech ki peeth ko diagram mein traps ke hisse se dikhaya hai.</p>
         </div>
       </div>
@@ -1122,8 +1122,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/9_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Beech ki peeth</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Beech ki peeth</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka peeche ka hissa nahi dikhta, isliye upper back (traps) dikhaya hai.</p>
         </div>
       </div>
@@ -1164,8 +1164,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Biceps</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Forearm</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Forearm</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1207,7 +1207,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Biceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1249,7 +1249,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1293,8 +1293,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/12_sec.svg" alt=""><img src="mus/9_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Beech ki peeth</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1335,8 +1335,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/12_sec.svg" alt=""><img src="mus/9_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Beech ki peeth</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Forearm</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Forearm</span><span class="mchip s">Lats (peeth ki chaudai)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Kamar mein dard ho to ye achha vikalp hai, kyunki chhaati ko sahara milta hai.</p>
         </div>
       </div>
@@ -1378,7 +1378,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Traps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1420,7 +1420,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka peeche ka hissa nahi dikhta, isliye upper back dikhaya hai.</p>
         </div>
       </div>
@@ -1462,7 +1462,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Biceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1503,8 +1503,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Biceps</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Forearm</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Forearm</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1545,8 +1545,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/9_sec.svg" alt=""><img src="mus/12_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Lats (peeth ki chaudai)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Beech ki peeth</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Beech ki peeth</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1588,7 +1588,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Biceps</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1629,8 +1629,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/1_sec.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/9_sec.svg" alt=""><img src="mus/12_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Lats (peeth ki chaudai)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Biceps</span><span class="mchip s">Beech ki peeth</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Biceps</span><span class="mchip s">Beech ki peeth</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1672,7 +1672,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1714,7 +1714,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1755,8 +1755,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/6_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/14_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1798,7 +1798,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1852,8 +1852,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><img src="mus/7_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1894,8 +1894,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><img src="mus/7_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span><span class="mchip s">Kandhe (Shoulders)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -1936,8 +1936,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/7_sec.svg" alt=""><img src="mus/11_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Peeche ki jaanghein (Hamstrings)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Kamar ka neeche ka hissa aur forearm bhi kaam karte hain par diagram mein nahi dikhte.</p>
         </div>
       </div>
@@ -1979,7 +1979,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Peeche ki jaanghein (Hamstrings)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2021,7 +2021,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pindliyan (Calves)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2062,8 +2062,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka aage ka hissa dikhta hai. Beech aur bahari hissa bhi kaam karte hain.</p>
         </div>
       </div>
@@ -2105,7 +2105,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka sirf aage ka hissa hai. Is exercise mein bahari (side) hissa kaam karta hai.</p>
         </div>
       </div>
@@ -2147,7 +2147,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pet (Abs)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2191,8 +2191,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><img src="mus/7_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2233,8 +2233,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2275,8 +2275,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><img src="mus/7_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2317,8 +2317,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Peeche ki jaanghein (Hamstrings)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Kamar ka neeche ka hissa bhi kaam karta hai, par diagram mein nahi dikhta.</p>
         </div>
       </div>
@@ -2360,7 +2360,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Pindliyan (Calves)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2401,8 +2401,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/11_sec.svg" alt=""><img src="mus/8_main.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Glutes (kulhe)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2443,8 +2443,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pet (Abs)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pet (Abs)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Andar ki jaanghein (adductors) diagram mein nahi dikhti.</p>
         </div>
       </div>
@@ -2485,8 +2485,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/10_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/8_sec.svg" alt=""><img src="mus/11_sec.svg" alt=""><img src="mus/7_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Pindliyan (Calves)</span><span class="mchip s">Glutes (kulhe)</span><span class="mchip s">Peeche ki jaanghein (Hamstrings)</span><span class="mchip s">Kamar ka neeche ka hissa</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2527,8 +2527,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka sirf aage ka hissa hai. Beech ka hissa bhi kaam karta hai.</p>
         </div>
       </div>
@@ -2570,7 +2570,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2612,7 +2612,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka peeche ka hissa nahi dikhta, isliye upper back dikhaya hai.</p>
         </div>
       </div>
@@ -2654,7 +2654,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Aage ki jaanghein (Quads)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Ghutne mein dard ho to ye exercise na karein.</p>
         </div>
       </div>
@@ -2696,7 +2696,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Peeche ki jaanghein (Hamstrings)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           
         </div>
       </div>
@@ -2737,8 +2737,8 @@
         <div class="figs" role="img" aria-label="Muscle diagram"><figure class="fig" style="width:110px"><img src="mus/body_front.svg" alt=""><img src="mus/2_main.svg" alt=""><figcaption>Saamne</figcaption></figure><figure class="fig" style="width:110px"><img src="mus/body_back.svg" alt=""><img src="mus/5_sec.svg" alt=""><figcaption>Peeche</figcaption></figure></div>
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
-          <div class="mrow"><span class="ml">Madad (narangi)</span><span class="mchip s">Triceps</span></div>
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <div class="mrow"><span class="ml">Madad (hara)</span><span class="mchip s">Triceps</span></div>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka sirf aage ka hissa hai.</p>
         </div>
       </div>
@@ -2780,7 +2780,7 @@
         <div class="muscles">
           <div class="mrow"><span class="ml">Mukhya (laal)</span><span class="mchip p">Kandhe (Shoulders)</span></div>
           
-          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> narangi = madad</p>
+          <p class="legend"><span class="dot r"></span> laal = mukhya <span class="dot o"></span> hara = madad</p>
           <p class="legend">Diagram mein kandhe ka peeche ka hissa nahi dikhta, isliye upper back dikhaya hai.</p>
         </div>
       </div>
@@ -3241,9 +3241,9 @@
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset=".55" stop-color="#f16001"/><stop offset="1" stop-color="#c10801"/></linearGradient>
-  <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f16001" stop-opacity=".38"/><stop offset="1" stop-color="#c10801" stop-opacity="0"/></linearGradient>
-  <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".42" stop-color="#7a0500"/><stop offset=".72" stop-color="#c10801"/><stop offset="1" stop-color="#f16001"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8fb5e"/><stop offset=".55" stop-color="#a6f23a"/><stop offset="1" stop-color="#3f8a00"/></linearGradient>
+  <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6f23a" stop-opacity=".38"/><stop offset="1" stop-color="#3f8a00" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".42" stop-color="#264d00"/><stop offset=".72" stop-color="#3f8a00"/><stop offset="1" stop-color="#a6f23a"/></linearGradient>
   <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14.4" fill="url(#gLogo)"/><g transform="rotate(35 32 32)" fill="#fff"><rect x="12.2" y="29.6" width="39.6" height="4.8" rx="1.9"/><rect x="15.2" y="19.2" width="6.1" height="25.6" rx="2.6"/><rect x="42.7" y="19.2" width="6.1" height="25.6" rx="2.6"/><rect x="9.4" y="22.7" width="4.5" height="18.6" rx="2"/><rect x="50.1" y="22.7" width="4.5" height="18.6" rx="2"/><rect x="6.5" y="27.5" width="2.9" height="9" rx="1.3"/><rect x="54.6" y="27.5" width="2.9" height="9" rx="1.3"/></g></symbol>
 </defs></svg>
 <div class="snack" id="snack" role="status" aria-live="polite" hidden></div>
@@ -3317,16 +3317,16 @@
 <script type="application/json" id="plan-data">{"names": {"chest": "Seena", "back": "Peeth", "shoulders": "Kandhe", "biceps": "Biceps", "triceps": "Triceps", "quads": "Aage ki jaanghein", "hams": "Peeche ki jaanghein", "calves": "Pindliyan", "core": "Pet", "glutes": "Glutes"}, "map": {"Dumbbell_Bench_Press": "chest", "Incline_Dumbbell_Press": "chest", "Butterfly": "chest", "Triceps_Pushdown": "triceps", "Triceps_Overhead_Extension_with_Rope": "triceps", "Plank": "core", "Wide-Grip_Lat_Pulldown": "back", "Seated_Cable_Rows": "back", "One-Arm_Dumbbell_Row": "back", "Face_Pull": "back", "Dumbbell_Bicep_Curl": "biceps", "Hammer_Curls": "biceps", "Cable_Crunch": "core", "Leg_Press": "quads", "Goblet_Squat": "quads", "Romanian_Deadlift": "hams", "Seated_Leg_Curl": "hams", "Calf_Press": "calves", "Dumbbell_Shoulder_Press": "shoulders", "Side_Lateral_Raise": "shoulders", "Dumbbell_Flyes": "chest", "Incline_Dumbbell_Flyes": "chest", "Dumbbell_Floor_Press": "triceps", "Close-Grip_Dumbbell_Press": "triceps", "Straight-Arm_Dumbbell_Pullover": "chest", "Standing_Dumbbell_Triceps_Extension": "triceps", "Lying_Dumbbell_Tricep_Extension": "triceps", "Tricep_Dumbbell_Kickback": "triceps", "Pushups": "chest", "Incline_Push-Up": "chest", "Bench_Dips": "triceps", "Leverage_Chest_Press": "chest", "Cable_Crossover": "chest", "Bent_Over_Two-Dumbbell_Row": "back", "Dumbbell_Incline_Row": "back", "Dumbbell_Shrug": "back", "Reverse_Flyes": "back", "Incline_Dumbbell_Curl": "biceps", "Concentration_Curls": "biceps", "Leverage_Iso_Row": "back", "Machine_Bicep_Curl": "biceps", "Close-Grip_Front_Lat_Pulldown": "back", "Crunches": "core", "Flat_Bench_Lying_Leg_Raise": "core", "Russian_Twist": "core", "Dumbbell_Side_Bend": "core", "Dumbbell_Lunges": "quads", "Split_Squat_with_Dumbbells": "quads", "Dumbbell_Step_Ups": "quads", "Stiff-Legged_Dumbbell_Deadlift": "hams", "Standing_Dumbbell_Calf_Raise": "calves", "Single_Leg_Glute_Bridge": "glutes", "Plie_Dumbbell_Squat": "quads", "Dumbbell_Squat": "quads", "Arnold_Dumbbell_Press": "shoulders", "Front_Dumbbell_Raise": "shoulders", "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": "back", "Leg_Extensions": "quads", "Lying_Leg_Curls": "hams", "Leverage_Shoulder_Press": "shoulders", "Reverse_Machine_Flyes": "back"}, "day": {"A": [{"id": "Dumbbell_Bench_Press", "g": "chest", "n": 3}, {"id": "Incline_Dumbbell_Press", "g": "chest", "n": 2}, {"id": "Butterfly", "g": "chest", "n": 2}, {"id": "Triceps_Pushdown", "g": "triceps", "n": 2}, {"id": "Triceps_Overhead_Extension_with_Rope", "g": "triceps", "n": 2}, {"id": "Plank", "g": "core", "n": 3}], "B": [{"id": "Wide-Grip_Lat_Pulldown", "g": "back", "n": 3}, {"id": "Seated_Cable_Rows", "g": "back", "n": 2}, {"id": "One-Arm_Dumbbell_Row", "g": "back", "n": 2}, {"id": "Face_Pull", "g": "back", "n": 2}, {"id": "Dumbbell_Bicep_Curl", "g": "biceps", "n": 2}, {"id": "Hammer_Curls", "g": "biceps", "n": 2}, {"id": "Cable_Crunch", "g": "core", "n": 3}], "C": [{"id": "Leg_Press", "g": "quads", "n": 3}, {"id": "Goblet_Squat", "g": "quads", "n": 2}, {"id": "Romanian_Deadlift", "g": "hams", "n": 3}, {"id": "Seated_Leg_Curl", "g": "hams", "n": 2}, {"id": "Calf_Press", "g": "calves", "n": 3}, {"id": "Dumbbell_Shoulder_Press", "g": "shoulders", "n": 2}, {"id": "Side_Lateral_Raise", "g": "shoulders", "n": 3}, {"id": "Plank", "g": "core", "n": 3}]}, "ex": [{"e": "ex-A1", "id": "Dumbbell_Bench_Press", "n": "Dumbbell Bench Press", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "3 × 8–12", "r": "90 sec", "d": "A", "o": 0}, {"e": "ex-A2", "id": "Incline_Dumbbell_Press", "n": "Incline Dumbbell Press", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "2 × 8–12", "r": "90 sec", "d": "A", "o": 0}, {"e": "ex-A3", "id": "Butterfly", "n": "Pec Deck (Butterfly)", "g": ["chest"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "A", "o": 0}, {"e": "ex-A4", "id": "Triceps_Pushdown", "n": "Triceps Pushdown", "g": ["triceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 0}, {"e": "ex-A5", "id": "Triceps_Overhead_Extension_with_Rope", "n": "Overhead Rope Extension", "g": ["triceps"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "A", "o": 0}, {"e": "ex-A6", "id": "Plank", "n": "Plank", "g": ["core"], "s": [], "t": "3 × 30–45 sec", "r": "45 sec", "d": "A", "o": 0}, {"e": "ex-B1", "id": "Wide-Grip_Lat_Pulldown", "n": "Lat Pulldown", "g": ["back"], "s": ["biceps", "back"], "t": "3 × 8–12", "r": "90 sec", "d": "B", "o": 0}, {"e": "ex-B2", "id": "Seated_Cable_Rows", "n": "Seated Cable Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 8–12", "r": "90 sec", "d": "B", "o": 0}, {"e": "ex-B3", "id": "One-Arm_Dumbbell_Row", "n": "One-Arm Dumbbell Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 10 (har haath)", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B4", "id": "Face_Pull", "n": "Face Pull", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B5", "id": "Dumbbell_Bicep_Curl", "n": "Dumbbell Curl", "g": ["biceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B6", "id": "Hammer_Curls", "n": "Hammer Curl", "g": ["biceps"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B7", "id": "Cable_Crunch", "n": "Cable Crunch", "g": ["core"], "s": [], "t": "3 × 12–15", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-C1", "id": "Leg_Press", "n": "Leg Press", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "3 × 10–12", "r": "2 min", "d": "C", "o": 0}, {"e": "ex-C2", "id": "Goblet_Squat", "n": "Goblet Squat", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 10", "r": "90 sec", "d": "C", "o": 0}, {"e": "ex-C3", "id": "Romanian_Deadlift", "n": "Romanian Deadlift", "g": ["hams"], "s": ["glutes", "calves"], "t": "3 × 10", "r": "90 sec", "d": "C", "o": 0}, {"e": "ex-C4", "id": "Seated_Leg_Curl", "n": "Seated Leg Curl", "g": ["hams"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "C", "o": 0}, {"e": "ex-C5", "id": "Calf_Press", "n": "Calf Press", "g": ["calves"], "s": [], "t": "3 × 15", "r": "45 sec", "d": "C", "o": 0}, {"e": "ex-C6", "id": "Dumbbell_Shoulder_Press", "n": "Dumbbell Shoulder Press", "g": ["shoulders"], "s": ["triceps"], "t": "2 × 8–12", "r": "90 sec", "d": "C", "o": 0}, {"e": "ex-C7", "id": "Side_Lateral_Raise", "n": "Side Lateral Raise", "g": ["shoulders"], "s": [], "t": "3 × 12–15", "r": "60 sec", "d": "C", "o": 0}, {"e": "ex-C8", "id": "Plank", "n": "Plank", "g": ["core"], "s": [], "t": "3 × 30–45 sec", "r": "45 sec", "d": "C", "o": 0}, {"e": "ex-AO1", "id": "Dumbbell_Flyes", "n": "Dumbbell Fly", "g": ["chest"], "s": ["shoulders"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO2", "id": "Incline_Dumbbell_Flyes", "n": "Incline Dumbbell Fly", "g": ["chest"], "s": ["shoulders"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO3", "id": "Dumbbell_Floor_Press", "n": "Dumbbell Floor Press", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 8–12", "r": "90 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO4", "id": "Close-Grip_Dumbbell_Press", "n": "Close-Grip Dumbbell Press", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 8–12", "r": "90 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO5", "id": "Straight-Arm_Dumbbell_Pullover", "n": "Dumbbell Pullover", "g": ["chest"], "s": ["back", "triceps"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO6", "id": "Standing_Dumbbell_Triceps_Extension", "n": "Overhead Dumbbell Extension", "g": ["triceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO7", "id": "Lying_Dumbbell_Tricep_Extension", "n": "Lying Dumbbell Triceps Extension", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO8", "id": "Tricep_Dumbbell_Kickback", "n": "Triceps Kickback", "g": ["triceps"], "s": [], "t": "2 × 12 (har haath)", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO9", "id": "Pushups", "n": "Push-Up", "g": ["chest"], "s": ["shoulders", "triceps", "core"], "t": "2 × jitne saaf ho sakein", "r": "60 sec", "d": "A", "o": 1, "q": "bw"}, {"e": "ex-AO10", "id": "Incline_Push-Up", "n": "Incline Push-Up (aasaan)", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "2 × 10–15", "r": "60 sec", "d": "A", "o": 1, "q": "bw"}, {"e": "ex-AO11", "id": "Bench_Dips", "n": "Bench Dips", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 8–12", "r": "60 sec", "d": "A", "o": 1, "q": "bw"}, {"e": "ex-AO12", "id": "Leverage_Chest_Press", "n": "Chest Press Machine", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "2 × 10–12", "r": "90 sec", "d": "A", "o": 1, "q": "mc"}, {"e": "ex-AO13", "id": "Cable_Crossover", "n": "Cable Crossover", "g": ["chest"], "s": ["shoulders"], "t": "2 × 12–15", "r": "60 sec", "d": "A", "o": 1, "q": "mc"}, {"e": "ex-BO1", "id": "Bent_Over_Two-Dumbbell_Row", "n": "Two-Dumbbell Bent-Over Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 8–12", "r": "90 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO2", "id": "Dumbbell_Incline_Row", "n": "Chest-Supported Dumbbell Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 10–12", "r": "90 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO3", "id": "Dumbbell_Shrug", "n": "Dumbbell Shrug", "g": ["back"], "s": [], "t": "3 × 12–15", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO4", "id": "Reverse_Flyes", "n": "Reverse Fly (rear delt)", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO5", "id": "Incline_Dumbbell_Curl", "n": "Incline Dumbbell Curl", "g": ["biceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO6", "id": "Concentration_Curls", "n": "Concentration Curl", "g": ["biceps"], "s": [], "t": "2 × 10–12 (har haath)", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO7", "id": "Leverage_Iso_Row", "n": "Row Machine (chest-supported)", "g": ["back"], "s": ["biceps", "back"], "t": "2 × 10–12", "r": "90 sec", "d": "B", "o": 1, "q": "mc"}, {"e": "ex-BO8", "id": "Machine_Bicep_Curl", "n": "Biceps Curl Machine", "g": ["biceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "B", "o": 1, "q": "mc"}, {"e": "ex-BO9", "id": "Close-Grip_Front_Lat_Pulldown", "n": "Close-Grip Lat Pulldown", "g": ["back"], "s": ["biceps", "back"], "t": "2 × 10–12", "r": "90 sec", "d": "B", "o": 1, "q": "mc"}, {"e": "ex-BO10", "id": "Crunches", "n": "Crunch", "g": ["core"], "s": [], "t": "2 × 15–20", "r": "45 sec", "d": "B", "o": 1, "q": "bw"}, {"e": "ex-BO11", "id": "Flat_Bench_Lying_Leg_Raise", "n": "Lying Leg Raise", "g": ["core"], "s": [], "t": "2 × 10–15", "r": "60 sec", "d": "B", "o": 1, "q": "bw"}, {"e": "ex-BO12", "id": "Russian_Twist", "n": "Russian Twist", "g": ["core"], "s": [], "t": "2 × 20 (10 har taraf)", "r": "60 sec", "d": "B", "o": 1, "q": "bw"}, {"e": "ex-BO13", "id": "Dumbbell_Side_Bend", "n": "Dumbbell Side Bend", "g": ["core"], "s": ["core"], "t": "2 × 12 (har taraf)", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-CO1", "id": "Dumbbell_Lunges", "n": "Dumbbell Lunges", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 8 (har pair)", "r": "60 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO2", "id": "Split_Squat_with_Dumbbells", "n": "Dumbbell Split Squat", "g": ["quads"], "s": ["glutes", "hams"], "t": "2 × 8–10 (har pair)", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO3", "id": "Dumbbell_Step_Ups", "n": "Dumbbell Step-Up", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 8–10 (har pair)", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO4", "id": "Stiff-Legged_Dumbbell_Deadlift", "n": "Stiff-Leg Dumbbell Deadlift", "g": ["hams"], "s": ["glutes"], "t": "2 × 10", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO5", "id": "Standing_Dumbbell_Calf_Raise", "n": "Dumbbell Calf Raise", "g": ["calves"], "s": [], "t": "3 × 15", "r": "45 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO6", "id": "Single_Leg_Glute_Bridge", "n": "Single-Leg Glute Bridge", "g": ["glutes"], "s": ["hams"], "t": "2 × 10 (har pair)", "r": "60 sec", "d": "C", "o": 1, "q": "bw"}, {"e": "ex-CO7", "id": "Plie_Dumbbell_Squat", "n": "Plié Dumbbell Squat", "g": ["quads"], "s": ["glutes", "hams"], "t": "2 × 10–12", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO8", "id": "Dumbbell_Squat", "n": "Dumbbell Squat", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 10", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO9", "id": "Arnold_Dumbbell_Press", "n": "Arnold Press", "g": ["shoulders"], "s": ["triceps"], "t": "2 × 8–12", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO10", "id": "Front_Dumbbell_Raise", "n": "Front Dumbbell Raise", "g": ["shoulders"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO11", "id": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench", "n": "Rear Delt Raise (sahare ke saath)", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO12", "id": "Leg_Extensions", "n": "Leg Extension Machine", "g": ["quads"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "C", "o": 1, "q": "mc"}, {"e": "ex-CO13", "id": "Lying_Leg_Curls", "n": "Lying Leg Curl Machine", "g": ["hams"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "C", "o": 1, "q": "mc"}, {"e": "ex-CO14", "id": "Leverage_Shoulder_Press", "n": "Shoulder Press Machine", "g": ["shoulders"], "s": ["triceps"], "t": "2 × 10–12", "r": "90 sec", "d": "C", "o": 1, "q": "mc"}, {"e": "ex-CO15", "id": "Reverse_Machine_Flyes", "n": "Reverse Pec Deck", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "C", "o": 1, "q": "mc"}]}</script>
 
 <?= $bootTag ?>
-<script src="js/i18n.js?v=23"></script>
-<script src="js/sync.js?v=23"></script>
-<script src="js/app.js?v=23"></script>
-<script src="js/bodymap.js?v=23"></script>
-<script src="js/track.js?v=23"></script>
-<script src="js/workout.js?v=23"></script>
-<script src="js/dash.js?v=23"></script>
-<script src="js/check.js?v=23"></script>
-<script src="js/menu.js?v=23"></script>
-<script src="js/extra.js?v=23"></script>
-<script src="js/library.js?v=23"></script>
+<script src="js/i18n.js?v=27"></script>
+<script src="js/sync.js?v=27"></script>
+<script src="js/app.js?v=27"></script>
+<script src="js/bodymap.js?v=27"></script>
+<script src="js/track.js?v=27"></script>
+<script src="js/workout.js?v=27"></script>
+<script src="js/dash.js?v=27"></script>
+<script src="js/check.js?v=27"></script>
+<script src="js/menu.js?v=27"></script>
+<script src="js/extra.js?v=27"></script>
+<script src="js/library.js?v=27"></script>
 </body>
 </html>
