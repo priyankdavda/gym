@@ -91,6 +91,8 @@
       var go = $('#today [data-wm]'); if (go) go.click(); else openPlan();
     } else if (a === 'record') openRecord(today());
     else if (a === 'focus') openMuscleTab();
+    else if (a === 'warm' || a === 'release') { if (GP.wuStart) GP.wuStart(a === 'warm' ? 'warm-today' : 'cool-today'); }
+    else if (a === 'cardio') { if (GP.cardio) GP.cardio.open(); }
     else if (a === 'plan') openPlan();
     else if (a === 'water') {
       var k = today(), o = hget(k); o.water = Math.min(40, (o.water || 0) + 1); hset(k, o);

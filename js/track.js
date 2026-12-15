@@ -269,7 +269,7 @@
     out.innerHTML = esc2(parts.join(' · ')) + (hint ? (parts.length ? ' · ' : '') + hint : '');
     if (wup) {
       var w = readInputs(ex).w;
-      wup.textContent = (w && w >= 4 && !cur) ? 'Warm-up set (50%): ~' + fmt1(Math.round(w * 0.5 * 2) / 2) + ' kg × 8, phir working weight.' : '';
+      wup.textContent = (w && w >= 4 && !cur && GP.prep) ? GP.prep.ramp(w, ex.id) : '';
     }
   }
   function esc2(s) { return s; }   // parts already contain safe markup built here
@@ -311,12 +311,13 @@
   var wu = $('#wu'), WU = {}, wst = null, wtm = null;
   try { WU = JSON.parse($('#wu-data').textContent); } catch (e) {}
   function mm(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+  function wuSrc(m, f) { return GP.prep ? GP.prep.src(m, f) : 'img/' + m.id + '_' + f + '.jpg'; }
   function wuShow() {
     var m = wst.list[wst.i];
     $('#wu-n').textContent = (wst.i + 1) + ' / ' + wst.list.length;
     $('#wu-name').textContent = m.name; $('#wu-cue').textContent = m.cue;
     var nx = wst.list[wst.i + 1]; $('#wu-next').textContent = nx ? 'Agla: ' + nx.name + ' (' + nx.secs + ' sec)' : 'Ye aakhri hai.';
-    var im = $('#wu-img'); im.src = 'img/' + m.id + '_0.jpg'; im.alt = m.name;
+    var im = $('#wu-img'); wst.t0 = Date.now(); wst.f = 0; im.src = wuSrc(m, 0); im.alt = m.name;
     wst.left = m.secs; wst.end = Date.now() + m.secs * 1000; wst.paused = false; $('#wu-pause').textContent = 'Pause';
     wuTick();
   }
@@ -324,26 +325,31 @@
     var m = wst.list[wst.i], left = wst.paused ? wst.left : (wst.end - Date.now()) / 1000;
     $('#wu-time').textContent = mm(left);
     $('#wu-bar').style.width = Math.round((1 - Math.max(0, left) / m.secs) * 100) + '%';
+    var f = Math.floor((Date.now() - wst.t0) / 1300) % 2;   // the two photos of the move, one after the other
+    if (f !== wst.f) { wst.f = f; $('#wu-img').src = wuSrc(m, f); }
     if (!wst.paused && left <= 0) wuNext(true);
   }
   function wuNext(auto) { if (auto) GP.beep(); if (wst.i >= wst.list.length - 1) { wuDone(); return; } wst.i++; wuShow(); }
   function wuDone() {
     clearInterval(wtm);
     $('#wu-name').textContent = 'Ho gaya!';
-    $('#wu-cue').textContent = wst.kind === 'warm' ? 'Warm-up poora. Ab pehle exercise ka halka set karein.' : 'Cool-down poora. Pani piyein aur protein lena na bhoolein.';
+    $('#wu-cue').textContent = wst.done || (wst.warm ? 'Warm-up poora. Ab pehle exercise ka halka set karein.' : 'Cool-down poora. Pani piyein aur protein lena na bhoolein.');
     $('#wu-time').textContent = '✓'; $('#wu-bar').style.width = '100%'; $('#wu-next').textContent = '';
-    var o = hget(todayIso()); o[wst.kind === 'warm' ? 'wu' : 'cd'] = 1; hset(todayIso(), o);
+    var o = hget(todayIso()); o[wst.warm ? 'wu' : 'cd'] = 1; hset(todayIso(), o);
   }
-  function wuStart(kind) {
-    if (!WU[kind] || !wu) return;
-    wst = { kind: kind, list: WU[kind], i: 0 };
-    $('#wu-t').textContent = kind === 'warm' ? 'Warm-up' : 'Cool-down';
+  function wuStart(kind, el) {
+    if (!wu) return;
+    var k = GP.prep ? GP.prep.resolve(kind, el) : kind, r = GP.prep ? GP.prep.get(k) : null, list = r ? r.list : WU[k];
+    if (!list || !list.length) return;
+    wst = { kind: k, warm: /^warm/.test(k), list: list, i: 0, done: r ? r.done : '' };
+    $('#wu-t').textContent = r ? r.t : (wst.warm ? 'Warm-up' : 'Cool-down');
     wu.hidden = false; document.body.classList.add('noscroll');
     GP.keepAwake();
     GP.openOv('wu', function () { clearInterval(wtm); wst = null; wu.hidden = true; document.body.classList.remove('noscroll'); });
     clearInterval(wtm); wtm = setInterval(function () { if (wst) wuTick(); }, 200);
     wuShow();
   }
+  GP.wuStart = wuStart;
   function wuAct(a) {
     if (!wst) return;
     if (a === 'close') GP.closeOv('wu');
@@ -442,7 +448,7 @@
     if ((b = t.closest('[data-del]'))) { var d = b.getAttribute('data-del'); jset('gp-log', getLog().filter(function (x) { return x.d !== d; })); renderLog(); return; }
     if (t.closest('#bk-export')) { exportData(); return; }
     if (t.closest('#bk-reset')) { resetAll(t.closest('#bk-reset')); return; }
-    if ((b = t.closest('[data-wu]'))) { wuStart(b.getAttribute('data-wu')); return; }
+    if ((b = t.closest('[data-wu]'))) { wuStart(b.getAttribute('data-wu'), b); return; }
     if ((b = t.closest('[data-wu-act]'))) { wuAct(b.getAttribute('data-wu-act')); return; }
     if ((b = t.closest('[data-toast]'))) { if (b.getAttribute('data-toast') === 'reload') location.reload(); else $('#toast').hidden = true; return; }
     if ((b = t.closest('.setb'))) {

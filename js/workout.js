@@ -31,6 +31,12 @@
     if (JSON.stringify(o) !== before) { GP.store('gp-h-' + day, JSON.stringify(o)); try { window.dispatchEvent(new Event('focus')); } catch (e) {} }
   }
 
+  /* the warm-up of the day, offered once at the first exercise */
+  function warmBtn() {
+    var P = GP.prep; if (!P) return '';
+    var k = st.custom ? 'warm' : 'warm-' + st.key, m = st.custom ? 4 : P.mins(k), did = GP.jget('gp-h-' + GP.iso(new Date()), {}).wu;
+    return '<div class="wmwarm"><button type="button" class="btns" data-wu="' + k + '">' + (did ? 'Warm-up ho gaya ✓ · dobara karein' : 'Pehle warm-up karein (~' + m + ' min)') + '</button><small>Phir pehle exercise ke ramp-up sets (weight ke neeche likhe hain).</small></div>';
+  }
   function render() {
     var list = cards(), n = list.length;
     if (!st) return;
@@ -47,6 +53,7 @@
       .map(function (d) { return '<details class="sec">' + d.innerHTML + '</details>'; }).join('');
     body.innerHTML =
       (pics.length ? '<div class="wmpics"><img src="' + pics[0] + '" alt="" draggable="false"><img src="' + (pics[1] || pics[0]) + '" alt="" draggable="false"></div>' : '') +
+      (st.i === 0 ? warmBtn() : '') +
       '<h2 class="wmname">' + title + '</h2><p class="wmsub">' + sub + '</p>' +
       '<div class="wmspecs"><span><small>Sets × Reps</small><b>' + specs[0] + '</b></span><span><small>Rest</small><b>' + specs[1] + '</b></span></div>' +
       '<p class="wmstart">Shuru ka weight: ' + specs[2] + '</p>' +
@@ -104,8 +111,8 @@
     var t = totals();
     st.i = cards().length;
     body.innerHTML = '<div class="wmdone"><h2>Workout khatam</h2><p>' + t.done + ' / ' + t.total + ' sets hue.</p>' +
-      '<p class="muted2">Ab cool-down karein, pani piyein aur protein poora karein.</p>' +
-      '<div class="bkrow"><button type="button" class="btnp" data-wu="cool">Cool-down shuru</button><button type="button" class="btns" data-wm-act="close">Band karein</button></div>' +
+      '<p class="muted2">Ab muscle release aur cool-down karein, pani piyein aur protein poora karein.</p>' +
+      '<div class="bkrow"><button type="button" class="btnp" data-wu="' + (st.custom ? 'cool' : 'cool-' + st.key) + '">Muscle release + cool-down' + (GP.prep && !st.custom ? ' (~' + GP.prep.mins('cool-' + st.key) + ' min)' : '') + '</button><button type="button" class="btns" data-wm-act="close">Band karein</button></div>' +
       '<div class="bkrow"><button type="button" class="btns" data-open-record>Din ka record bharein</button></div></div>';
     $('#wm-go').hidden = true; $('#wm-swipe').hidden = true;
     $('#wm-pos').textContent = 'Ho gaya'; $('[data-wm-act="next"]').textContent = 'Khatam'; $('[data-wm-act="next"]').disabled = true; $('[data-wm-act="prev"]').disabled = false;
