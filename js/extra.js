@@ -118,9 +118,10 @@
     var f = { P: P, sel: [], picked: [], mode: 'workout', onPick: null, q: '', limit: 30 };
     function el(k) { return $('#' + P + '-' + k); }
     f.matches = function () {
-      var q = f.q.toLowerCase(), prim = [], sec = [];
+      var q = f.q.toLowerCase(), prim = [], sec = [], seen = {};
       EX.forEach(function (e) {
         if (q && e.n.toLowerCase().indexOf(q) < 0) return;
+        if (seen[e.id]) return; seen[e.id] = 1;   // Plank is on Din A and Din C: show it once
         if (e.g.some(function (g) { return f.sel.indexOf(g) >= 0; })) prim.push(e);
         else if (e.s.some(function (g) { return f.sel.indexOf(g) >= 0; })) sec.push(e);
       });
@@ -149,7 +150,11 @@
       el('go').textContent = f.mode === 'pick' ? T('Jodein') : T('Workout shuru');
       var bar = el('bar'); if (bar) bar.classList.toggle('has', n > 0);
     };
-    f.defaultsFor = function (g) { return EX.filter(function (e) { return e.o === 0 && e.g.indexOf(g) >= 0; }).slice(0, 4).map(function (e) { return e.e; }); };
+    f.defaultsFor = function (g) {
+      var seen = {};
+      f.picked.forEach(function (id) { var p = exById(id); if (p) seen[p.id] = 1; });
+      return EX.filter(function (e) { if (e.o !== 0 || e.g.indexOf(g) < 0 || seen[e.id]) return false; seen[e.id] = 1; return true; }).slice(0, 4).map(function (e) { return e.e; });
+    };
     f.toggleGroup = function (g) {
       var i = f.sel.indexOf(g);
       if (i >= 0) { f.sel.splice(i, 1); f.picked = f.picked.filter(function (id) { var e = exById(id); return e && (e.g.concat(e.s)).some(function (x) { return f.sel.indexOf(x) >= 0; }); }); }
