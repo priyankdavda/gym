@@ -1097,7 +1097,7 @@ textarea { padding: 10px 14px; width: 100%; resize: vertical; min-height: 64px; 
 .dr-in label { display: flex; flex-direction: column; gap: 4px; font-size: .74rem; font-weight: 700; color: var(--muted); }
 .dr-in input, .dr-grid input { width: 100%; min-height: 44px; text-align: center; padding: 0 6px; }
 .dr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.feel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+div.feel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .feel button { border: 1px solid var(--g-brd); background: var(--g-bg); color: var(--fg); border-radius: 16px; padding: 8px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; cursor: pointer; min-height: 62px; }
 .feel b { font-size: 1.2rem; }
 .feel span { font-size: .62rem; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.1; }
@@ -1281,7 +1281,7 @@ body.loginpage::after { inset: -35%; right: auto; bottom: auto; background: coni
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--rim); pointer-events: none; z-index: 2;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.qa button, .loginpanel, .sheet-card, .tabs, .appbar { position: relative; }
+.qa button, .loginpanel, .sheet-card { position: relative; }
 .sheet-card { position: relative; border-radius: 32px 32px 0 0; }
 @media (min-width: 720px) { .sheet-card { border-radius: 32px; } }
 .today, .dwelcome { border: 1px solid rgba(255, 255, 255, .26); box-shadow: 0 24px 60px rgba(63, 138, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .42), inset 0 -30px 60px rgba(166, 242, 58, .08); }
@@ -1679,3 +1679,24 @@ body.loginpage::after { background: radial-gradient(circle at 50% 50%, rgba(63, 
 .wmwarm .btns { min-height: 42px; font-size: .9rem; }
 #cdpanel { scroll-margin-top: 84px; }
 /* PREP-END */
+
+/* ---- UI polish: nav icons same size as the A/B/C circles, tables that fit a phone instead of cutting off a column ---- */
+.bnav button svg { width: 24px; height: 24px; flex: none; }
+@media (max-width: 380px) { .bnav button svg { width: 22px; height: 22px; } }
+table.fit { min-width: 0; }
+table.fit th, table.fit td { padding: 9px 8px; }
+@media (max-width: 640px) {
+  .sched, .sched tbody { display: block; width: 100%; }
+  .sched thead { display: none; }
+  .sched tr { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .sched tr:last-child { border-bottom: 0; }
+  .sched td { display: block; border: 0; padding: 3px 0; text-align: center; font-size: .9rem; }
+  .sched td:first-child { grid-column: 1 / -1; width: auto; text-align: left; padding: 0 2px 8px; }
+  .sched td[data-l]::before { content: attr(data-l); display: block; font-size: .58rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+}
+.dday small { font-size: .66rem; }
+.fig figcaption { font-size: .66rem; }
+@media (max-width: 380px) { .bnav button { font-size: .6rem; } }
+@media (min-width: 381px) and (max-width: 640px) { .bnav button { font-size: .66rem; } }
+/* the header and the side menu stay put while the page scrolls; on a short laptop screen the side menu scrolls inside itself */
+@media (min-width: 1100px) and (max-height: 780px) { .tabs { max-height: calc(100vh - 124px); overflow-y: auto; scrollbar-width: none; } }

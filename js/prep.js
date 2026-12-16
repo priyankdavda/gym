@@ -84,6 +84,25 @@
     mv('Shoulder_Stretch', 'Kandhe ka stretch', 30, 'Ek haath seene ke aar-paar, doosre haath se halka dabao. 15 sec har taraf.')
   ] };
 
+  /* general routines: any day, rest day or walk day (same library photos as the day routines, so every move shows two frames) */
+  R.warm = { t: 'Warm-up', list: [
+    mv('Walking_Treadmill', 'Tez chalna ya march', 90, 'Treadmill, cycle ya jagah par tez chalo/march karo. Body garam honi chahiye.'),
+    mv('Arm_Circles', 'Arm circles', 30, 'Haath side mein, chhote se bade gol ghumao. 15 sec aage, 15 sec peeche.'),
+    mv('Cat_Stretch', 'Cat-cow', 30, 'Haath-ghutne par. Saans lekar peeth neeche, chhodte hue upar gol karo.'),
+    mv('Standing_Hip_Circles', 'Hip circles', 30, 'Ek pair par khade, doosra ghutna uthakar kulhe se gol ghumao. 15 sec har taraf.'),
+    mv('Bodyweight_Squat', 'Bodyweight squat', 40, 'Pair kandhon jitne, seena upar, kursi par baithne jaisa neeche. Dheere aur control se.'),
+    mv('Inchworm', 'Inchworm', 40, 'Khade hokar aage jhuko, haath chalate hue plank tak jao, phir wapas pair tak aao.')
+  ] };
+  R.cool = { t: 'Cool-down', list: [
+    mv('Elbows_Back', 'Seena kholna', 30, 'Seedhe khade, haath kamar par. Kohniyan peeche kheencho, seena aage kholo, kandhe peeche. Khichaav ho, dard nahi.'),
+    mv('Shoulder_Stretch', 'Kandhe ka stretch', 30, 'Ek haath seene ke aar-paar, doosre haath se halka dabao. 15 sec har taraf.'),
+    mv('Kneeling_Hip_Flexor', 'Hip flexor stretch', 60, 'Ghutne ke bal, ek pair aage, kulhe aage dhakelo. 30 sec har pair.'),
+    mv('Seated_Floor_Hamstring_Stretch', 'Hamstring stretch', 60, 'Zameen par baitho, ek pair seedha, doosra mod kar. Seedhe pair ke panje ki taraf aage jhuko, peeth seedhi. 30 sec har pair.'),
+    mv('On_Your_Side_Quad_Stretch', 'Quad stretch', 60, 'Karwat par let kar upar wale pair ka panja pakdo aur edi glute ki taraf kheencho. Ghutne paas rakho. 30 sec har pair.'),
+    mv('One_Knee_To_Chest', 'Glute stretch', 60, 'Peeth ke bal let kar ek ghutna dono haathon se seene ki taraf kheencho, doosra pair seedha. 30 sec har pair.'),
+    mv('Side_Neck_Stretch', 'Gardan ka stretch', 30, 'Sir ko ek taraf halka jhukao. 15 sec har taraf. Haath se zor mat lagao.')
+  ] };
+
   /* the old general routines (kept): any day, rest day or walk day */
   var LEGACY = { warm: 'Warm-up (general)', cool: 'Cool-down (general)' };
 
@@ -136,6 +155,7 @@
     }).join('');
     box.innerHTML = h;
     var f = $('#pp-foam'); if (f) f.checked = foamOn();
+    $all('[data-wulist]').forEach(function (n) { n.innerHTML = listHtml(n.getAttribute('data-wulist')); });
     var tn = $('#pp-today');
     if (tn) {
       tn.innerHTML = tk ? '<p class="note">Aaj ka din: <strong>' + esc(DAYS[tk]) + '</strong></p><div class="bkrow"><button type="button" class="btnp" data-wu="warm-today">Aaj ka warm-up (~' + mins('warm-' + tk) + ' min)</button><button type="button" class="btns" data-wu="cool-today">Aaj ka muscle release (~' + mins('cool-' + tk) + ' min)</button></div>' :
