@@ -58,7 +58,8 @@
     if (push && changed) { try { history.pushState({ tab: id }, '', '#' + id); } catch (e) {} }
     if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
     (GP.hooks || []).forEach(function (f) { try { f(id); } catch (e) {} });
-    document.title = (id === 'overview' ? 'Gym Plan 6 Din' : $('#bnav [data-go="' + id + '"] span') ? 'Gym Plan · ' + $('#bnav [data-go="' + id + '"] span').textContent : 'Gym Plan 6 Din');
+    var tt = function (x) { return window.T ? window.T(x) : x; };   // the tab title follows the chosen language
+    document.title = (id === 'overview' ? tt('Gym Plan 6 Din') : $('#bnav [data-go="' + id + '"] span') ? 'Gym Plan · ' + $('#bnav [data-go="' + id + '"] span').textContent : tt('Gym Plan 6 Din'));
   }
   GP.show = show;
   window.addEventListener('popstate', function (e) {

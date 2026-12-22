@@ -1,7 +1,7 @@
 /* Language switch (Hinglish = the page as written, English, Hindi).
    The page text is written in Hinglish. For English/Hindi, every text node, aria-label, placeholder and title that matches
    an entry below is swapped, also for content that scripts add later. T('Hinglish text') translates a string in code.
-   Long explanations of the exercise plan and diet stay in Hinglish. */
+   The long texts (exercise cards, warm-up moves, diet, advanced) are in js/i18n-more.js, which is loaded only for English/Hindi. */
 (function () {
   'use strict';
   var KEY = 'gp-lang', LANGS = ['hl', 'en', 'hi'];
@@ -238,7 +238,7 @@
     [/^Aaj ka plan badal gaya: Din ([ABC]) · (.*)$/, ['Today\'s plan changed: Day $1 · $2', 'आज का प्लान बदला: दिन $1 · $2']],
     [/^Weight save ho gaya: (.*) kg$/, ['Weight saved: $1 kg', 'वज़न सेव हुआ: $1 kg']],
     [/^Din ka record save ho gaya: (\d+) sets$/, ['Day record saved: $1 sets', 'दिन का रिकॉर्ड सेव हुआ: $1 सेट']],
-    [/^Hua · Muscle focus(?: · (\d+) sets)?$/, ['Done · Muscle focus · $1 sets', 'हुआ · मसल फ़ोकस · $1 सेट']],
+    [/^Hua · Muscle focus(?: · (\d+) sets)?$/, [function (m) { return 'Done · Muscle focus' + (m[1] ? ' · ' + m[1] + ' sets' : ''); }, function (m) { return 'हुआ · मसल फ़ोकस' + (m[1] ? ' · ' + m[1] + ' सेट' : ''); }]],
     [/^Pani: (\d+) \/ 12 glass$/, ['Water: $1 / 12 glasses', 'पानी: $1 / 12 गिलास']],
     [/^Aaj · (\w+)$/, ['Today · $1', 'आज · $1']],
     [/^Hafta ([\d–+]+) · (\d+) din$/, ['Week $1 · $2 days', 'हफ़्ता $1 · $2 दिन']],
@@ -248,7 +248,6 @@
     [/^Agla: Din ([ABC]) \((\w+)\)\.?$/, ['Next: Day $1 ($2).', 'अगला: दिन $1 ($2)।']],
     [/^Is hafte ka kaam poora, shabash!$/, ['This week’s work is done, well done!', 'इस हफ़्ते का काम पूरा, शाबाश!']],
     [/^(\d+) sets$/, ['$1 sets', '$1 सेट']],
-    [/^Aakhri sync: (.*)$/, ['Last sync: $1', 'आखिरी सिंक: $1']],
     [/^(\d+) min pehle$/, ['$1 min ago', '$1 मिनट पहले']], [/^(\d+) ghante pehle$/, ['$1 hours ago', '$1 घंटे पहले']], [/^(\d+) din pehle$/, ['$1 days ago', '$1 दिन पहले']],
     [/^abhi$/, ['just now', 'अभी']], [/^abhi tak nahi$/, ['never', 'अभी तक नहीं']]
   ];
@@ -257,16 +256,43 @@
   Object.keys(DAYS).forEach(function (k) { D[k] = DAYS[k]; }); Object.keys(DS).forEach(function (k) { D[k] = DS[k]; });
 
   var lang = 'hl';
+  var moreSrc = (function () { var c = document.currentScript; return c && c.src ? c.src.replace(/i18n\.js(\?|$)/, 'i18n-more.js$1') : 'js/i18n-more.js'; })();
+  var moreState = 0, moreWait = [];   // 0 not asked, 1 loading, 2 done (also when it could not be loaded)
+  function loadMore(cb) {
+    if (moreState === 2) { cb(); return; }
+    moreWait.push(cb);
+    if (moreState === 1) return;
+    moreState = 1;
+    var sc = document.createElement('script'), done = function () { if (moreState === 2) return; moreState = 2; var w = moreWait; moreWait = []; w.forEach(function (f) { f(); }); };
+    sc.src = moreSrc; sc.onload = done; sc.onerror = done;
+    (document.head || document.documentElement).appendChild(sc);
+  }
+  // js/i18n-more.js calls this: dict = { 'Hinglish text': ['English', 'Hindi'] }, pats = [[/regex/, ['English', 'Hindi']]]
+  function add(dict, pats) {
+    if (dict) Object.keys(dict).forEach(function (k) { if (!D[k]) D[k] = dict[k]; });
+    if (pats) pats.forEach(function (p) { P.push(p); });
+  }
   try { var s = localStorage.getItem(KEY); if (LANGS.indexOf(s) >= 0) lang = s; } catch (e) {}
   var idx = function (l) { return l === 'en' ? 0 : 1; };
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  var depth = 0;
   function tr(src, l) {
     var k = norm(src); if (!k) return null;
     var e = D[k]; if (e) return e[idx(l)];
-    for (var i = 0; i < P.length; i++) { var m = P[i][0].exec(k); if (m) return P[i][1][idx(l)].replace(/\$(\d)/g, function (_, n) { return m[+n] == null ? '' : (D[m[+n]] ? D[m[+n]][idx(l)] : m[+n]); }); }
+    if (depth > 2) return null;
+    for (var i = 0; i < P.length; i++) {
+      var m = P[i][0].exec(k); if (!m) continue;
+      var rep = P[i][1][idx(l)], look = function (x) { if (x == null) return ''; var y; depth++; try { y = tr(x, l); } finally { depth--; } return y == null ? x : y; };   // a part of the text is translated too (a date, a name, a number of minutes)
+      // the replacement is a text with $1 $2 (each is looked up in the dictionary) or a function (match, look) for sentences with optional parts
+      return typeof rep === 'function' ? rep(m, look) : rep.replace(/\$(\d)/g, function (_, n) { return look(m[+n]); });
+    }
     return null;
   }
-  function T(s) { if (lang === 'hl' || s == null) return s; var r = tr(s, lang); return r == null ? s : r; }
+  function T(s) {
+    if (lang === 'hl' || s == null) return s;
+    var r = tr(s, lang); if (r == null) return s;
+    var t = String(s); return /^\s|\s$/.test(t) ? /^\s*/.exec(t)[0] + r + /\s*$/.exec(t)[0] : r;   // keep the spaces around a piece of a sentence
+  }
 
   var ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
   var busy = false, mo = null;
@@ -293,17 +319,43 @@
       if (r != null) { el[k] = src; el[k + 't'] = r; if (cur !== r) el.setAttribute(a, r); }
     }
   }
+  /* A sentence with a bold word or a link inside is cut in pieces by its tags. When the whole inner HTML is in the dictionary
+     (key = the HTML as the browser writes it), the element is swapped as one piece, so the word order can change. */
+  var INLINE = /^(B|STRONG|EM|I|A|SMALL|SPAN|CODE|MARK|U|BR|SUB|SUP)$/, BLOCKY = 'p,div,ul,ol,li,table,section,h1,h2,h3,h4,button,input,select,textarea,img,svg,details,summary,label,form,[id]';
+  function inlineMix(el) {
+    var tag = false;
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 1) { if (!INLINE.test(c.nodeName) || c.querySelector(BLOCKY)) return false; tag = true; }
+      else if (c.nodeType !== 3) return false;
+    }
+    return tag;
+  }
+  function doHtml(el) {
+    if (!el || el.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(el.nodeName) || (el.closest && el.closest('[data-notr]'))) return false;
+    var cur, src = el.__gph;
+    if (src === undefined) { if (lang === 'hl' || !inlineMix(el)) return false; cur = el.innerHTML; src = cur; }
+    else {
+      cur = el.innerHTML;
+      if (cur === el.__gpht) { if (lang === 'hl') { el.innerHTML = src; el.__gph = undefined; return false; } if (el.__gphl === lang) return true; }
+      else { src = el.__gph = cur; if (lang === 'hl' || !inlineMix(el)) { el.__gph = undefined; return false; } }   // script changed it: new source HTML
+    }
+    var r = tr(src, lang);
+    if (r == null) { el.__gph = undefined; return false; }
+    el.__gph = src; el.innerHTML = r; el.__gpht = el.innerHTML; el.__gphl = lang;
+    return true;
+  }
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { doText(root); return; }
     if (root.nodeType !== 1) return;
-    doEl(root);
+    doEl(root); doHtml(root);
     var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null, false), n;
-    while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doEl(n); }
+    while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else { doEl(n); doHtml(n); } }
   }
   function apply() {
     busy = true;
     try { document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : lang === 'hi' ? 'hi' : 'hi-Latn'); walk(document.body); } finally { busy = false; }
+    if (lang !== 'hl') { var tt = tr(document.title, lang); if (tt) document.title = tt; }   // the tab title
     var root = document.documentElement; root.classList.add('i18n-ready');
     Array.prototype.forEach.call(document.querySelectorAll('button[data-lang]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
   }
@@ -316,7 +368,7 @@
         list.forEach(function (m) {
           if (m.type === 'characterData') doText(m.target);
           else if (m.type === 'attributes') doEl(m.target);
-          else Array.prototype.forEach.call(m.addedNodes, walk);
+          else if (!doHtml(m.target)) Array.prototype.forEach.call(m.addedNodes, walk);   // a whole sentence first, then its pieces
         });
       } finally { busy = false; }
     });
@@ -326,11 +378,16 @@
     if (LANGS.indexOf(l) < 0) l = 'hl';
     try { if (l === 'hl') localStorage.removeItem(KEY); else localStorage.setItem(KEY, l); } catch (e) {}
     document.documentElement.setAttribute('data-lang', l);
-    lang = l; apply(); window.dispatchEvent(new Event('gp-lang'));
+    lang = l;
+    if (l === 'hl') { apply(); window.dispatchEvent(new Event('gp-lang')); }
+    else loadMore(function () { if (lang === l) { apply(); window.dispatchEvent(new Event('gp-lang')); } });
   }
-  window.GPI = { get: function () { return lang; }, set: set, t: T, apply: apply };
+  window.GPI = { get: function () { return lang; }, set: set, t: T, apply: apply, add: add };
   window.T = T;
-  function start() { document.documentElement.setAttribute('data-lang', lang); apply(); observe(); }
+  function start() {
+    document.documentElement.setAttribute('data-lang', lang); observe();
+    if (lang === 'hl') apply(); else loadMore(apply);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   /* only the language buttons: <html data-lang> must never catch clicks (that blocked links, checkboxes and open/close lists) */
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-lang]'); if (b) set(b.getAttribute('data-lang')); });

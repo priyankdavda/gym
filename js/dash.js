@@ -12,8 +12,8 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function fmt1(n) { return (Math.round(n * 10) / 10).toString(); }
-  function dstr(sec) { if (!sec) return '–'; var d = new Date(sec * 1000); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
-  function dtime(sec) { if (!sec) return '–'; var d = new Date(sec * 1000), h = d.getHours(), m = d.getMinutes(); return d.getDate() + ' ' + MON[d.getMonth()] + ', ' + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  function dstr(sec) { if (!sec) return '–'; var d = new Date(sec * 1000); return d.getDate() + ' ' + T(MON[d.getMonth()]) + ' ' + d.getFullYear(); }
+  function dtime(sec) { if (!sec) return '–'; var d = new Date(sec * 1000), h = d.getHours(), m = d.getMinutes(); return d.getDate() + ' ' + T(MON[d.getMonth()]) + ', ' + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
   function user() { var b = window.__GP_BOOT; var u = (b && b.user) || {}; var s = window.GPSync && GPSync.status().user; return Object.assign({}, u, s || {}); }
   function nameOf(email) { var n = String(email || '').split('@')[0].replace(/[._\-\d]+/g, ' ').trim(); return n ? n.charAt(0).toUpperCase() + n.slice(1) : T('Dost'); }
   function weekDates(off) { var t = new Date(), mon = addDays(t, -((t.getDay() + 6) % 7) + (off || 0) * 7), out = []; for (var i = 0; i < 7; i++) out.push(addDays(mon, i)); return out; }
@@ -84,7 +84,7 @@
     var u = user(), now = new Date(), h = now.getHours();
     var greet = h < 5 ? 'Shubh raatri' : h < 12 ? 'Suprabhat' : h < 17 ? 'Namaste' : h < 21 ? 'Shubh sandhya' : 'Shubh raatri';
     $('#d-hello').textContent = T(greet) + ', ' + nameOf(u.email);
-    $('#d-sub').textContent = T(LONG[(now.getDay() + 6) % 7]) + ', ' + now.getDate() + ' ' + MON[now.getMonth()] + ' ' + now.getFullYear();
+    $('#d-sub').textContent = T(LONG[(now.getDay() + 6) % 7]) + ', ' + now.getDate() + ' ' + T(MON[now.getMonth()]) + ' ' + now.getFullYear();
     var w = weekStats(), pct = w.planned ? w.done / w.planned : 0, st = S.streak();
     var lab = T('Is hafte ka goal') + ': ' + w.done + ' / ' + w.planned;
     $('#d-hero').innerHTML = ring(pct, lab) + '<ul class="herolist"><li><span>' + esc(T('Is hafte ka goal')) + '</span><b>' + w.done + ' / ' + w.planned + ' ' + esc(T('workout')) + '</b></li><li><span>' + esc(T('Habit streak')) + '</span><b>' + st + ' ' + esc(T('din')) + '</b></li><li><span>' + esc(T('Is hafte ke sets')) + '</span><b>' + w.sets + '</b></li></ul>' + sparkline();
@@ -130,7 +130,7 @@
     }
     // workouts per week, last 8 weeks
     var wk = [], wl = [];
-    for (var k = -7; k <= 0; k++) { var ds = weekDates(k), c = 0; ds.forEach(function (d) { if (S.hget(iso(d)).tr) c++; }); wk.push(c); wl.push(ds[0].getDate() + ' ' + MON[ds[0].getMonth()]); }
+    for (var k = -7; k <= 0; k++) { var ds = weekDates(k), c = 0; ds.forEach(function (d) { if (S.hget(iso(d)).tr) c++; }); wk.push(c); wl.push(ds[0].getDate() + ' ' + T(MON[ds[0].getMonth()])); }
     var wsum = wk.reduce(function (a, b) { return a + b; }, 0);
     html += panel(T('Pichle 8 hafte ke workout'), wsum + ' ' + T('workout'), '', bars(wk, wl, { goal: 3, max: 6, aria: T('Pichle 8 hafte ke workout') }));
     // habits, last 14 days
@@ -185,7 +185,7 @@
       ['Email', esc(u.email || '–')],
       ['Account bana', dstr(u.created_at)],
       ['Pichla login', dtime(u.last_login)],
-      ['Gym shuru', st ? (st.getDate() + ' ' + MON[st.getMonth()] + ' ' + st.getFullYear() + (wk >= 1 ? ' · ' + T('hafta') + ' ' + wk + ' · ' + GP.plan.phaseName[GP.plan.phaseOfWeek(wk)] : ' (' + T('aage ki date') + ')')) : T('Date nahi daali (neeche "Aapne gym kab shuru kiya?" mein daalein)')],
+      ['Gym shuru', st ? (st.getDate() + ' ' + T(MON[st.getMonth()]) + ' ' + st.getFullYear() + (wk >= 1 ? ' · ' + T('hafta') + ' ' + wk + ' · ' + GP.plan.phaseName[GP.plan.phaseOfWeek(wk)] : ' (' + T('aage ki date') + ')')) : T('Date nahi daali (neeche "Aapne gym kab shuru kiya?" mein daalein)')],
       ['Profile', c ? esc(c.age + ' · ' + Math.round(c.h) + ' cm · ' + fmt1(c.w) + ' kg') : T('Abhi set nahi (Track tab > Profile aur calculator)')],
       ['Roz ka target', c ? '~' + c.kcal.toLocaleString('en-IN') + ' kcal · ' + c.protein + ' g protein' : '~2,000 kcal · 150–165 g protein'],
       ['Login PIN', T(u.has_pin ? 'Set hai' : 'Set nahi hai')],

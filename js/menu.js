@@ -114,7 +114,7 @@
   window.addEventListener('gp-lang', function () {
     if (isOpen) render();
     var act = document.querySelector('.panel-tab.active'), sp = act && document.querySelector('#bnav [data-go="' + act.id + '"] span');   // keep the tab title in the chosen language
-    document.title = act && sp && act.id !== 'overview' ? 'Gym Plan · ' + sp.textContent : 'Gym Plan 6 Din';
+    document.title = act && sp && act.id !== 'overview' ? 'Gym Plan · ' + sp.textContent : T('Gym Plan 6 Din');
   });
 
   /* ---------- show/hide buttons on every password-type field of the menu ---------- */
