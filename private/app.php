@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body>
 <main class="wrap">
@@ -43,6 +43,7 @@
   <button type="button" data-go="din-c" title="Din C · Legs"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3l-2 8 3 4-1 6M15 3l2 8-3 4 1 6"/></svg></span><span class="tl">Din C · Legs</span></button>
   <button type="button" data-go="muscle" title="Muscle focus"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tl">Muscle focus</span></button>
   <button type="button" data-go="body" title="Body"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.3"/><path d="M5 9h14M12 8v7M12 15l-3.5 6M12 15l3.5 6"/></svg></span><span class="tl">Body</span></button>
+  <button type="button" data-go="best" title="Best exercises"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span class="tl">Best exercises</span></button>
   <button type="button" data-go="diet" title="Diet plan"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path d="M5 19l7-7"/></svg></span><span class="tl">Diet plan</span></button>
   <button type="button" data-go="track" title="Track"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></span><span class="tl">Track</span></button>
   <button type="button" data-go="advanced" title="Advanced"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span class="tl">Advanced</span></button>
@@ -2812,6 +2813,7 @@
     <h2>Aaj kaunsa muscle?</h2>
     <p class="muted2">Jo muscle chunenge, sirf unhi ke exercise dikhenge: main plan ke bhi aur optional ke bhi. Phir ek tap mein workout shuru.</p>
   </header>
+  <div class="bs-linkrow"><button type="button" class="btns" data-go="best">★ Best exercise list · Level 1, 2, 3</button></div>
   <div class="panel mfctl">
     <div class="fc-presets" id="ft-presets" role="group" aria-label="Jaldi chunav"></div>
     <div class="fc-chips" id="ft-chips" role="group" aria-label="Muscles"></div>
@@ -2825,6 +2827,7 @@
 <section class="panel-tab" id="body" data-tab="body">
   <header class="dayhead"><span class="dk">+</span><div><h2>Body se exercise</h2><p>Body par muscle chhuein, uski exercise neeche aa jayengi</p></div></header>
   <div id="bd-pickview">
+    <div class="bs-linkrow"><button type="button" class="btns" data-go="best">★ Best exercise list · Level 1, 2, 3</button></div>
     <div class="panel">
       <div id="bd-map"></div>
       <div class="chipsrow" id="bd-chips" role="group" aria-label="Muscles"></div>
@@ -2841,6 +2844,45 @@
     <button type="button" class="btns" id="bd-back">‹ List par wapas</button>
     <div id="bd-cards"></div>
     <div id="bd-slot"></div>
+  </div>
+</section>
+
+<section class="panel-tab" id="best" data-tab="best">
+  <header class="dayhead"><span class="dk">★</span><div><h2>Best exercises</h2><p>Level-wise list aur 6 din ka plan</p></div></header>
+  <div class="chipsrow bs-mode" id="bs-mode" role="group" aria-label="Kya dekhna hai">
+    <button type="button" data-bs-mode="lvl" aria-pressed="true">Exercise levels</button>
+    <button type="button" data-bs-mode="ppl" aria-pressed="false">6 din ka plan</button>
+  </div>
+
+  <div id="bs-v-lvl">
+  <div class="panel bs-legend">
+    <p><b>Level 1</b> sabse best · <b>Level 2</b> bahut achhi · <b>Level 3</b> variety ke liye</p>
+    <p>✅ is exercise par muscle growth wali study mein achha result mila · 🔺 shuruaat mein mushkil hai, isliye aasaan option bhi likha hai</p>
+    <div class="chipsrow" id="bs-grp" role="group" aria-label="Body ka hissa"></div>
+    <div class="chipsrow" id="bs-lvl" role="group" aria-label="Level"></div>
+    <p class="muted2">Kisi exercise par tap karein: uska card khulega (sets, weight, reps, history).</p>
+  </div>
+  <div id="bs-list"></div>
+  <div class="panel bs-note">
+    <h3>Levels kaise tay kiye</h3>
+    <p>Koi ek study saari exercises ko rank nahi karti, isliye levels andaza hain.</p>
+    <ul>
+      <li><b>Chest:</b> dumbbell press aur fly se barabar growth hui. Push-up aur halke weight wala bench bhi barabar nikle.</li>
+      <li><b>Back:</b> muscle activity study mein Pull-up aur Chin-up lats ke liye sabse upar rahe. Ye growth ka saboot nahi hai.</li>
+      <li><b>Traps, lower back, forearm, side hips, andar ki jaangh, pet:</b> zyadatar trainers ki aam salah par rakha hai.</li>
+    </ul>
+    <h3>Aapke liye</h3>
+    <p>Abhi 🔺 wali exercise ki jagah aasaan wali lein, jaise Pull-up ki jagah Lat Pulldown aur Squat ki jagah Leg Press. Har muscle ki saari exercises ek din mein nahi karni, 2–3 kaafi hain.</p>
+  </div>
+  </div>
+
+  <div id="bs-v-ppl" hidden>
+    <div class="panel bs-legend">
+      <h3 id="pp-t">6 din ka plan: Push, Pull, Legs</h3>
+      <p id="pp-i"></p>
+      <p class="muted2">Ye research wala alag plan hai. Iske exercise ke apne alag card, weight aur history hain: Din A/B/C aur upar ki list se mix nahi hote.</p>
+    </div>
+    <div id="pp-list"></div>
   </div>
 </section>
 
@@ -3352,18 +3394,20 @@
 <script type="application/json" id="plan-data">{"names": {"chest": "Seena", "back": "Peeth", "shoulders": "Kandhe", "biceps": "Biceps", "triceps": "Triceps", "quads": "Aage ki jaanghein", "hams": "Peeche ki jaanghein", "calves": "Pindliyan", "core": "Pet", "glutes": "Glutes"}, "map": {"Dumbbell_Bench_Press": "chest", "Incline_Dumbbell_Press": "chest", "Butterfly": "chest", "Triceps_Pushdown": "triceps", "Triceps_Overhead_Extension_with_Rope": "triceps", "Plank": "core", "Wide-Grip_Lat_Pulldown": "back", "Seated_Cable_Rows": "back", "One-Arm_Dumbbell_Row": "back", "Face_Pull": "back", "Dumbbell_Bicep_Curl": "biceps", "Hammer_Curls": "biceps", "Cable_Crunch": "core", "Leg_Press": "quads", "Goblet_Squat": "quads", "Romanian_Deadlift": "hams", "Seated_Leg_Curl": "hams", "Calf_Press": "calves", "Dumbbell_Shoulder_Press": "shoulders", "Side_Lateral_Raise": "shoulders", "Dumbbell_Flyes": "chest", "Incline_Dumbbell_Flyes": "chest", "Dumbbell_Floor_Press": "triceps", "Close-Grip_Dumbbell_Press": "triceps", "Straight-Arm_Dumbbell_Pullover": "chest", "Standing_Dumbbell_Triceps_Extension": "triceps", "Lying_Dumbbell_Tricep_Extension": "triceps", "Tricep_Dumbbell_Kickback": "triceps", "Pushups": "chest", "Incline_Push-Up": "chest", "Bench_Dips": "triceps", "Leverage_Chest_Press": "chest", "Cable_Crossover": "chest", "Bent_Over_Two-Dumbbell_Row": "back", "Dumbbell_Incline_Row": "back", "Dumbbell_Shrug": "back", "Reverse_Flyes": "back", "Incline_Dumbbell_Curl": "biceps", "Concentration_Curls": "biceps", "Leverage_Iso_Row": "back", "Machine_Bicep_Curl": "biceps", "Close-Grip_Front_Lat_Pulldown": "back", "Crunches": "core", "Flat_Bench_Lying_Leg_Raise": "core", "Russian_Twist": "core", "Dumbbell_Side_Bend": "core", "Dumbbell_Lunges": "quads", "Split_Squat_with_Dumbbells": "quads", "Dumbbell_Step_Ups": "quads", "Stiff-Legged_Dumbbell_Deadlift": "hams", "Standing_Dumbbell_Calf_Raise": "calves", "Single_Leg_Glute_Bridge": "glutes", "Plie_Dumbbell_Squat": "quads", "Dumbbell_Squat": "quads", "Arnold_Dumbbell_Press": "shoulders", "Front_Dumbbell_Raise": "shoulders", "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": "back", "Leg_Extensions": "quads", "Lying_Leg_Curls": "hams", "Leverage_Shoulder_Press": "shoulders", "Reverse_Machine_Flyes": "back"}, "day": {"A": [{"id": "Dumbbell_Bench_Press", "g": "chest", "n": 3}, {"id": "Incline_Dumbbell_Press", "g": "chest", "n": 2}, {"id": "Butterfly", "g": "chest", "n": 2}, {"id": "Triceps_Overhead_Extension_with_Rope", "g": "triceps", "n": 2}, {"id": "Triceps_Pushdown", "g": "triceps", "n": 2}, {"id": "Plank", "g": "core", "n": 3}], "B": [{"id": "Wide-Grip_Lat_Pulldown", "g": "back", "n": 3}, {"id": "Seated_Cable_Rows", "g": "back", "n": 2}, {"id": "One-Arm_Dumbbell_Row", "g": "back", "n": 2}, {"id": "Face_Pull", "g": "back", "n": 2}, {"id": "Dumbbell_Bicep_Curl", "g": "biceps", "n": 2}, {"id": "Hammer_Curls", "g": "biceps", "n": 2}, {"id": "Cable_Crunch", "g": "core", "n": 3}], "C": [{"id": "Leg_Press", "g": "quads", "n": 3}, {"id": "Goblet_Squat", "g": "quads", "n": 2}, {"id": "Romanian_Deadlift", "g": "hams", "n": 3}, {"id": "Seated_Leg_Curl", "g": "hams", "n": 2}, {"id": "Calf_Press", "g": "calves", "n": 3}, {"id": "Dumbbell_Shoulder_Press", "g": "shoulders", "n": 2}, {"id": "Side_Lateral_Raise", "g": "shoulders", "n": 3}, {"id": "Plank", "g": "core", "n": 3}]}, "ex": [{"e": "ex-A1", "id": "Dumbbell_Bench_Press", "n": "Dumbbell Bench Press", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "3 × 8–12", "r": "90 sec", "d": "A", "o": 0}, {"e": "ex-A2", "id": "Incline_Dumbbell_Press", "n": "Incline Dumbbell Press", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "2 × 8–12", "r": "90 sec", "d": "A", "o": 0}, {"e": "ex-A3", "id": "Butterfly", "n": "Pec Deck (Butterfly)", "g": ["chest"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "A", "o": 0}, {"e": "ex-A5", "id": "Triceps_Overhead_Extension_with_Rope", "n": "Overhead Rope Extension", "g": ["triceps"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "A", "o": 0}, {"e": "ex-A4", "id": "Triceps_Pushdown", "n": "Triceps Pushdown", "g": ["triceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 0}, {"e": "ex-A6", "id": "Plank", "n": "Plank", "g": ["core"], "s": [], "t": "3 × 30–45 sec", "r": "45 sec", "d": "A", "o": 0}, {"e": "ex-B1", "id": "Wide-Grip_Lat_Pulldown", "n": "Lat Pulldown", "g": ["back"], "s": ["biceps", "back"], "t": "3 × 8–12", "r": "90 sec", "d": "B", "o": 0}, {"e": "ex-B2", "id": "Seated_Cable_Rows", "n": "Seated Cable Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 8–12", "r": "90 sec", "d": "B", "o": 0}, {"e": "ex-B3", "id": "One-Arm_Dumbbell_Row", "n": "One-Arm Dumbbell Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 10 (har haath)", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B4", "id": "Face_Pull", "n": "Face Pull", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B5", "id": "Dumbbell_Bicep_Curl", "n": "Dumbbell Curl", "g": ["biceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B6", "id": "Hammer_Curls", "n": "Hammer Curl", "g": ["biceps"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-B7", "id": "Cable_Crunch", "n": "Cable Crunch", "g": ["core"], "s": [], "t": "3 × 12–15", "r": "60 sec", "d": "B", "o": 0}, {"e": "ex-C1", "id": "Leg_Press", "n": "Leg Press", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "3 × 10–12", "r": "2 min", "d": "C", "o": 0}, {"e": "ex-C2", "id": "Goblet_Squat", "n": "Goblet Squat", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 10", "r": "90 sec", "d": "C", "o": 0}, {"e": "ex-C3", "id": "Romanian_Deadlift", "n": "Romanian Deadlift", "g": ["hams"], "s": ["glutes", "calves"], "t": "3 × 10", "r": "90 sec", "d": "C", "o": 0}, {"e": "ex-C4", "id": "Seated_Leg_Curl", "n": "Seated Leg Curl", "g": ["hams"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "C", "o": 0}, {"e": "ex-C5", "id": "Calf_Press", "n": "Calf Press", "g": ["calves"], "s": [], "t": "3 × 15", "r": "45 sec", "d": "C", "o": 0}, {"e": "ex-C6", "id": "Dumbbell_Shoulder_Press", "n": "Dumbbell Shoulder Press", "g": ["shoulders"], "s": ["triceps"], "t": "2 × 8–12", "r": "90 sec", "d": "C", "o": 0}, {"e": "ex-C7", "id": "Side_Lateral_Raise", "n": "Side Lateral Raise", "g": ["shoulders"], "s": [], "t": "3 × 12–15", "r": "60 sec", "d": "C", "o": 0}, {"e": "ex-C8", "id": "Plank", "n": "Plank", "g": ["core"], "s": [], "t": "3 × 30–45 sec", "r": "45 sec", "d": "C", "o": 0}, {"e": "ex-AO1", "id": "Dumbbell_Flyes", "n": "Dumbbell Fly", "g": ["chest"], "s": ["shoulders"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO2", "id": "Incline_Dumbbell_Flyes", "n": "Incline Dumbbell Fly", "g": ["chest"], "s": ["shoulders"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO3", "id": "Dumbbell_Floor_Press", "n": "Dumbbell Floor Press", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 8–12", "r": "90 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO4", "id": "Close-Grip_Dumbbell_Press", "n": "Close-Grip Dumbbell Press", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 8–12", "r": "90 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO5", "id": "Straight-Arm_Dumbbell_Pullover", "n": "Dumbbell Pullover", "g": ["chest"], "s": ["back", "triceps"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO6", "id": "Standing_Dumbbell_Triceps_Extension", "n": "Overhead Dumbbell Extension", "g": ["triceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO7", "id": "Lying_Dumbbell_Tricep_Extension", "n": "Lying Dumbbell Triceps Extension", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 10–12", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO8", "id": "Tricep_Dumbbell_Kickback", "n": "Triceps Kickback", "g": ["triceps"], "s": [], "t": "2 × 12 (har haath)", "r": "60 sec", "d": "A", "o": 1, "q": "db"}, {"e": "ex-AO9", "id": "Pushups", "n": "Push-Up", "g": ["chest"], "s": ["shoulders", "triceps", "core"], "t": "2 × jitne saaf ho sakein", "r": "60 sec", "d": "A", "o": 1, "q": "bw"}, {"e": "ex-AO10", "id": "Incline_Push-Up", "n": "Incline Push-Up (aasaan)", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "2 × 10–15", "r": "60 sec", "d": "A", "o": 1, "q": "bw"}, {"e": "ex-AO11", "id": "Bench_Dips", "n": "Bench Dips", "g": ["triceps"], "s": ["chest", "shoulders"], "t": "2 × 8–12", "r": "60 sec", "d": "A", "o": 1, "q": "bw"}, {"e": "ex-AO12", "id": "Leverage_Chest_Press", "n": "Chest Press Machine", "g": ["chest"], "s": ["shoulders", "triceps"], "t": "2 × 10–12", "r": "90 sec", "d": "A", "o": 1, "q": "mc"}, {"e": "ex-AO13", "id": "Cable_Crossover", "n": "Cable Crossover", "g": ["chest"], "s": ["shoulders"], "t": "2 × 12–15", "r": "60 sec", "d": "A", "o": 1, "q": "mc"}, {"e": "ex-BO1", "id": "Bent_Over_Two-Dumbbell_Row", "n": "Two-Dumbbell Bent-Over Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 8–12", "r": "90 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO2", "id": "Dumbbell_Incline_Row", "n": "Chest-Supported Dumbbell Row", "g": ["back"], "s": ["back", "biceps"], "t": "2 × 10–12", "r": "90 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO3", "id": "Dumbbell_Shrug", "n": "Dumbbell Shrug", "g": ["back"], "s": [], "t": "3 × 12–15", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO4", "id": "Reverse_Flyes", "n": "Reverse Fly (rear delt)", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO5", "id": "Incline_Dumbbell_Curl", "n": "Incline Dumbbell Curl", "g": ["biceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO6", "id": "Concentration_Curls", "n": "Concentration Curl", "g": ["biceps"], "s": [], "t": "2 × 10–12 (har haath)", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-BO7", "id": "Leverage_Iso_Row", "n": "Row Machine (chest-supported)", "g": ["back"], "s": ["biceps", "back"], "t": "2 × 10–12", "r": "90 sec", "d": "B", "o": 1, "q": "mc"}, {"e": "ex-BO8", "id": "Machine_Bicep_Curl", "n": "Biceps Curl Machine", "g": ["biceps"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "B", "o": 1, "q": "mc"}, {"e": "ex-BO9", "id": "Close-Grip_Front_Lat_Pulldown", "n": "Close-Grip Lat Pulldown", "g": ["back"], "s": ["biceps", "back"], "t": "2 × 10–12", "r": "90 sec", "d": "B", "o": 1, "q": "mc"}, {"e": "ex-BO10", "id": "Crunches", "n": "Crunch", "g": ["core"], "s": [], "t": "2 × 15–20", "r": "45 sec", "d": "B", "o": 1, "q": "bw"}, {"e": "ex-BO11", "id": "Flat_Bench_Lying_Leg_Raise", "n": "Lying Leg Raise", "g": ["core"], "s": [], "t": "2 × 10–15", "r": "60 sec", "d": "B", "o": 1, "q": "bw"}, {"e": "ex-BO12", "id": "Russian_Twist", "n": "Russian Twist", "g": ["core"], "s": [], "t": "2 × 20 (10 har taraf)", "r": "60 sec", "d": "B", "o": 1, "q": "bw"}, {"e": "ex-BO13", "id": "Dumbbell_Side_Bend", "n": "Dumbbell Side Bend", "g": ["core"], "s": ["core"], "t": "2 × 12 (har taraf)", "r": "60 sec", "d": "B", "o": 1, "q": "db"}, {"e": "ex-CO1", "id": "Dumbbell_Lunges", "n": "Dumbbell Lunges", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 8 (har pair)", "r": "60 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO2", "id": "Split_Squat_with_Dumbbells", "n": "Dumbbell Split Squat", "g": ["quads"], "s": ["glutes", "hams"], "t": "2 × 8–10 (har pair)", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO3", "id": "Dumbbell_Step_Ups", "n": "Dumbbell Step-Up", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 8–10 (har pair)", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO4", "id": "Stiff-Legged_Dumbbell_Deadlift", "n": "Stiff-Leg Dumbbell Deadlift", "g": ["hams"], "s": ["glutes"], "t": "2 × 10", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO5", "id": "Standing_Dumbbell_Calf_Raise", "n": "Dumbbell Calf Raise", "g": ["calves"], "s": [], "t": "3 × 15", "r": "45 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO6", "id": "Single_Leg_Glute_Bridge", "n": "Single-Leg Glute Bridge", "g": ["glutes"], "s": ["hams"], "t": "2 × 10 (har pair)", "r": "60 sec", "d": "C", "o": 1, "q": "bw"}, {"e": "ex-CO7", "id": "Plie_Dumbbell_Squat", "n": "Plié Dumbbell Squat", "g": ["quads"], "s": ["glutes", "hams"], "t": "2 × 10–12", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO8", "id": "Dumbbell_Squat", "n": "Dumbbell Squat", "g": ["quads"], "s": ["glutes", "hams", "calves"], "t": "2 × 10", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO9", "id": "Arnold_Dumbbell_Press", "n": "Arnold Press", "g": ["shoulders"], "s": ["triceps"], "t": "2 × 8–12", "r": "90 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO10", "id": "Front_Dumbbell_Raise", "n": "Front Dumbbell Raise", "g": ["shoulders"], "s": [], "t": "2 × 10–12", "r": "60 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO11", "id": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench", "n": "Rear Delt Raise (sahare ke saath)", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "C", "o": 1, "q": "db"}, {"e": "ex-CO12", "id": "Leg_Extensions", "n": "Leg Extension Machine", "g": ["quads"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "C", "o": 1, "q": "mc"}, {"e": "ex-CO13", "id": "Lying_Leg_Curls", "n": "Lying Leg Curl Machine", "g": ["hams"], "s": [], "t": "2 × 12", "r": "60 sec", "d": "C", "o": 1, "q": "mc"}, {"e": "ex-CO14", "id": "Leverage_Shoulder_Press", "n": "Shoulder Press Machine", "g": ["shoulders"], "s": ["triceps"], "t": "2 × 10–12", "r": "90 sec", "d": "C", "o": 1, "q": "mc"}, {"e": "ex-CO15", "id": "Reverse_Machine_Flyes", "n": "Reverse Pec Deck", "g": ["back"], "s": [], "t": "2 × 12–15", "r": "60 sec", "d": "C", "o": 1, "q": "mc"}]}</script>
 
 <?= $bootTag ?>
-<script src="js/i18n.js?v=30"></script>
-<script src="js/sync.js?v=30"></script>
-<script src="js/app.js?v=30"></script>
-<script src="js/bodymap.js?v=30"></script>
-<script src="js/prep.js?v=30"></script>
-<script src="js/track.js?v=30"></script>
-<script src="js/workout.js?v=30"></script>
-<script src="js/cardio.js?v=30"></script>
-<script src="js/dash.js?v=30"></script>
-<script src="js/check.js?v=30"></script>
-<script src="js/menu.js?v=30"></script>
-<script src="js/extra.js?v=30"></script>
-<script src="js/library.js?v=30"></script>
+<script src="js/i18n.js?v=31"></script>
+<script src="js/sync.js?v=31"></script>
+<script src="js/app.js?v=31"></script>
+<script src="js/bodymap.js?v=31"></script>
+<script src="js/prep.js?v=31"></script>
+<script src="js/track.js?v=31"></script>
+<script src="js/workout.js?v=31"></script>
+<script src="js/cardio.js?v=31"></script>
+<script src="js/dash.js?v=31"></script>
+<script src="js/check.js?v=31"></script>
+<script src="js/menu.js?v=31"></script>
+<script src="js/extra.js?v=31"></script>
+<script src="js/library.js?v=31"></script>
+<script src="js/best.js?v=31"></script>
+<script src="js/ppl.js?v=31"></script>
 </body>
 </html>

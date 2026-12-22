@@ -68,17 +68,18 @@
   }
 
   /* ---------- the card of an extra exercise (same parts as a plan card) ---------- */
-  function cardFor(id) {
-    var el = document.getElementById(elId(id)); if (el) return el;
+  // opt = a row of the 6-day plan (js/ppl.js): it gets its own card, weight and history (name "P-<day>-<id>"), never shared with Din A/B/C or the Body tab
+  function cardFor(id, opt) {
+    var el = document.getElementById(opt ? 'ex-P-' + opt.key : elId(id)); if (el) return el;
     var e = MAP[id]; if (!e) return null;
-    var cid = 'ex-X-' + id, k = kind(e), rest = restOf(e);
+    var cid = opt ? 'ex-P-' + opt.key : 'ex-X-' + id, name = opt ? 'P-' + opt.key : id, k = kind(e), rest = opt ? opt.rest : restOf(e), nsets = opt ? opt.sets : 2;
     var start = k === 'stretch' ? 'Bina weight, aaram se' : e.eq === 'body only' ? 'Sirf body weight' : 'Halke weight se shuru karein';
-    var sets = [1, 2].map(function (n) { return '<button type="button" class="setb" data-n="' + n + '" aria-pressed="false" aria-label="Set ' + n + ' ho gaya">' + n + '</button>'; }).join('');
+    var sets = (function (c) { var a = []; for (var i = 1; i <= c; i++) a.push(i); return a; })(nsets).map(function (n) { return '<button type="button" class="setb" data-n="' + n + '" aria-pressed="false" aria-label="Set ' + n + ' ho gaya">' + n + '</button>'; }).join('');
     var pics = e.img ? '<div class="pics">' + [0, 1].map(function (i) { return '<figure><img src="' + photo(e, i) + '" alt="' + esc(e.n) + '" loading="lazy" width="400" height="300"><figcaption>' + (i ? 'End' : 'Shuru') + '</figcaption></figure>'; }).join('') + '</div>' : '';
     var box = document.createElement('div');
-    box.innerHTML = '<article class="ex" id="' + cid + '" data-id="' + cid + '" data-name="' + id + '" data-top="' + (k === 'lift' ? 12 : 0) + '" data-sets="2" data-rest="' + rest + '">' + pics +
-      '<div class="body"><header class="exh"><h3><span class="n">+</span>' + esc(e.n) + '<span class="tag">Option</span></h3><p class="exsub">' + esc(mnamesRaw(e.m)) + '</p><a class="vid" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(e.n + ' exercise proper form') + '" target="_blank" rel="noopener noreferrer">▶ Form video dekhein</a></header>' +
-      '<dl class="specs"><div><dt>Sets × Reps</dt><dd>' + repsOf(e) + '</dd></div><div><dt>Rest</dt><dd>' + rest + ' sec</dd></div><div class="wide"><dt>Shuru ka weight</dt><dd>' + start + '</dd></div></dl>' +
+    box.innerHTML = '<article class="ex" id="' + cid + '" data-id="' + cid + '" data-name="' + name + '" data-top="' + (opt ? opt.top : k === 'lift' ? 12 : 0) + '" data-sets="' + nsets + '"' + (opt ? ' data-nocap="1"' : '') + ' data-rest="' + rest + '">' + pics +
+      '<div class="body"><header class="exh"><h3><span class="n">+</span>' + esc(e.n) + '<span class="tag">' + (opt ? 'Plan' : 'Option') + '</span></h3><p class="exsub">' + esc(mnamesRaw(e.m)) + '</p><a class="vid" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(e.n + ' exercise proper form') + '" target="_blank" rel="noopener noreferrer">▶ Form video dekhein</a></header>' +
+      '<dl class="specs"><div><dt>Sets × Reps</dt><dd>' + (opt ? opt.reps : repsOf(e)) + '</dd></div><div><dt>Rest</dt><dd>' + rest + ' sec</dd></div><div class="wide"><dt>Shuru ka weight</dt><dd>' + start + '</dd></div></dl>' +
       '<div class="log"><div class="setrow"><span class="ml2">Sets</span>' + sets + '<button type="button" class="timerb" data-rest="' + rest + '">⏱ Rest ' + rest + ' sec</button></div>' +
       '<div class="wrow"><label class="wl">Weight (kg) <input type="number" inputmode="decimal" min="0" step="0.5" class="wt" id="w-' + cid + '" placeholder="0"></label><label class="wl">Reps <input type="number" inputmode="numeric" min="0" class="rp" id="r-' + cid + '" placeholder="0"></label></div>' +
       '<p class="hist" aria-live="polite"></p><p class="wup"></p></div>' +
@@ -251,18 +252,20 @@
     }
     renderList();
   }
+  var backTo = null;   // the tab an exercise was opened from ("Best exercises"): the back button returns there
   function showList() {
-    openId = null;
+    openId = null; backTo = null; $('#bd-back').textContent = '‹ List par wapas';
     $('#bd-pickview').hidden = false; $('#bd-view').hidden = true;
     $all('#bd-cards > .ex').forEach(function (c) { c.hidden = true; });
     $('#bd-slot').innerHTML = '';
     renderList(); renderBar();
   }
-  function openExercise(id) {
-    var p = planOf(id);
+  function openExercise(id, opt) {
+    var p = opt ? null : planOf(id);
     if (p) { GP.jumpTo(p); return; }   // plan exercises keep their place in Din A/B/C
-    var card = cardFor(id); if (!card) return;
-    var wasOpen = openId; openId = id;
+    var card = cardFor(id, opt); if (!card) return;
+    var wasOpen = openId; openId = opt ? 'P-' + opt.key : id;
+    $('#bd-back').textContent = backTo ? '‹ Best exercises par wapas' : '‹ List par wapas';
     if (card.parentNode !== $('#bd-cards')) $('#bd-cards').appendChild(card);
     $all('#bd-cards > .ex').forEach(function (c) { c.hidden = c !== card; });
     $('#bd-pickview').hidden = true; $('#bd-view').hidden = false;
@@ -294,7 +297,7 @@
       }
       if (t.closest('[data-bd-more]')) { limit += 30; renderList(); return; }
       if (t.closest('#bd-up')) { window.scrollTo({ top: 0, behavior: scrollBehavior() }); return; }
-      if (t.closest('#bd-back')) { GP.closeOv('bdx'); return; }
+      if (t.closest('#bd-back')) { var rt = backTo; GP.closeOv('bdx'); if (rt) setTimeout(function () { GP.show(rt, true, true); }, 120); return; }
       if (t.closest('#bd-go')) {
         var ids = picked.map(elId);
         GP.ensureCards(ids);
@@ -322,6 +325,21 @@
   });
 
   window.addEventListener('gp-lang', function () { if (LIB && shown) { renderPick(); renderList(); renderBar(); } });
+
+  // used by the "Best exercise" tab: photo, name and "open the card"
+  GP.lib = {
+    ready: load, get: function (id) { return MAP[id]; }, photo: photo,
+    open: function (id) {
+      var p = planOf(id); if (p) { GP.jumpTo(p); return; }   // plan exercises keep their place in Din A/B/C
+      GP.show('body', true, true); backTo = 'best';
+      load().then(function () { openExercise(id); }, function () { GP.snack && GP.snack('List load nahi hui. Internet check karein.', 'err'); });
+    },
+    // a row of the 6-day plan: its own card, not linked to Din A/B/C
+    openPlan: function (opt) {
+      GP.show('body', true, true); backTo = 'best';
+      load().then(function () { openExercise(opt.id, opt); }, function () { GP.snack && GP.snack('List load nahi hui. Internet check karein.', 'err'); });
+    }
+  };
 
   var shown = false;
   function onTab(id) {

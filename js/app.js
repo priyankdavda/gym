@@ -38,7 +38,7 @@
   /* ---------- tabs with history (Android back button goes to the previous tab) ---------- */
   var panels = $all('.panel-tab');
   var navBtns = $all('#tabs button, #bnav button');
-  var TABS = ['overview', 'din-a', 'din-b', 'din-c', 'muscle', 'body', 'diet', 'track', 'advanced'];
+  var TABS = ['overview', 'din-a', 'din-b', 'din-c', 'muscle', 'body', 'best', 'diet', 'track', 'advanced'];
   var curTab = null;
 
   function show(id, scroll, push) {
@@ -171,7 +171,7 @@
   /* ---------- sets and progress ---------- */
   var curPhase = 'p1', deload = false;
   function cap() { return (curPhase === 'p1' || deload) ? 2 : 99; }
-  function effSets(ex) { return Math.min(+ex.getAttribute('data-sets'), cap()); }
+  function effSets(ex) { return ex.hasAttribute('data-nocap') ? +ex.getAttribute('data-sets') : Math.min(+ex.getAttribute('data-sets'), cap()); }
   GP.effSets = effSets;
   function setKey(ex, n) { return 'gp-s-' + ex.getAttribute('data-id') + '-' + n; }
   function refreshEx(ex) {

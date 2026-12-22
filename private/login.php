@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@600;700&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body class="loginpage">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -90,7 +90,7 @@
   </div>
 </main>
 <script type="application/json" id="login-cfg"><?= json_encode($loginCfg) ?></script>
-<script src="js/i18n.js?v=30"></script>
-<script src="js/login.js?v=30"></script>
+<script src="js/i18n.js?v=31"></script>
+<script src="js/login.js?v=31"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+{
+ "groups": [
+  { "k": "upper", "t": "Upper body", "m": [
+    { "t": "Upar ki chest", "l": [
+      [["Incline Press (dumbbell)", "Incline_Dumbbell_Press", "g"], ["Incline Press (bar)", "Barbell_Incline_Bench_Press_-_Medium_Grip", "g"]],
+      [["Incline Machine Press", "Leverage_Incline_Chest_Press"]],
+      [["Low-to-High Cable Fly", "Low_Cable_Crossover"]] ] },
+    { "t": "Beech ki chest", "l": [
+      [["Flat Dumbbell Press", "Dumbbell_Bench_Press", "g"], ["Machine Chest Press", "Leverage_Chest_Press"]],
+      [["Dumbbell Fly", "Dumbbell_Flyes", "g"], ["Pec Deck", "Butterfly", "g"], ["Barbell Bench Press", "Barbell_Bench_Press_-_Medium_Grip"]],
+      [["Push-up", "Pushups", "g"], ["Dips (chest)", "Dips_-_Chest_Version", "h", "Machine Chest Press ya Push-up"]] ] },
+    { "t": "Lats (chaudai)", "l": [
+      [["Pull-up", "Pullups", "h", "Lat Pulldown"], ["Lat Pulldown", "Wide-Grip_Lat_Pulldown"]],
+      [["Chin-up", "Chin-Up", "h", "Lat Pulldown"], ["One-arm Dumbbell Row", "One-Arm_Dumbbell_Row"]],
+      [["Straight-arm Pulldown", "Straight-Arm_Pulldown"]] ] },
+    { "t": "Beech ki back (motai)", "l": [
+      [["Chest-Supported Row", "Dumbbell_Incline_Row"], ["Seated Cable Row", "Seated_Cable_Rows"]],
+      [["Bent-over Row", "Bent_Over_Barbell_Row", "h", "Chest-Supported Row"], ["T-bar Row", "T-Bar_Row_with_Handle"]],
+      [["Inverted Row", "Inverted_Row"], ["Y Raise", null, "", "", "Lying_Rear_Delt_Raise"]] ] },
+    { "t": "Traps", "l": [
+      [["Dumbbell Shrug", "Dumbbell_Shrug"]],
+      [["Barbell Shrug", "Barbell_Shrug"]],
+      [["Farmer's Walk", "Farmers_Walk"]] ] },
+    { "t": "Lower back", "l": [
+      [["Back Extension", "Hyperextensions_Back_Extensions"]],
+      [["Romanian Deadlift", "Romanian_Deadlift"]],
+      [["Deadlift", "Barbell_Deadlift", "h", "Romanian Deadlift ya Back Extension"]] ] },
+    { "t": "Aage ka shoulder", "l": [
+      [["Dumbbell Shoulder Press", "Dumbbell_Shoulder_Press"]],
+      [["Machine Shoulder Press", "Machine_Shoulder_Military_Press"]],
+      [["Barbell Overhead Press", "Standing_Military_Press", "h", "Dumbbell Shoulder Press"]] ] },
+    { "t": "Side shoulder", "l": [
+      [["Dumbbell Lateral Raise", "Side_Lateral_Raise", "g"], ["Cable Lateral Raise", "Cable_Seated_Lateral_Raise", "g"]],
+      [["Machine Lateral Raise", null, "", "", "Side_Lateral_Raise"]],
+      [["Lean-away Lateral Raise", null, "", "", "Side_Lateral_Raise"]] ] },
+    { "t": "Peeche ka shoulder", "l": [
+      [["Reverse Pec Deck", "Reverse_Machine_Flyes", "", "Hatheli aamne-saamne rakhein"]],
+      [["Bent-over Reverse Fly", "Seated_Bent-Over_Rear_Delt_Raise"], ["Cable Reverse Fly", "Cable_Rear_Delt_Fly"]],
+      [["Face Pull", "Face_Pull"]] ] }
+  ]},
+  { "k": "arms", "t": "Baazu", "m": [
+    { "t": "Biceps", "l": [
+      [["Incline Curl", "Incline_Dumbbell_Curl", "g"], ["Preacher Curl", "Preacher_Curl", "g"]],
+      [["Bayesian Cable Curl", null, "", "", "Standing_One-Arm_Cable_Curl"], ["EZ-bar Curl", "EZ-Bar_Curl"]],
+      [["Cable Curl", "Standing_Biceps_Cable_Curl"], ["Concentration Curl", "Concentration_Curls"]] ] },
+    { "t": "Triceps", "l": [
+      [["Overhead Cable Extension", "Cable_Rope_Overhead_Triceps_Extension", "g"]],
+      [["Skull Crusher", "EZ-Bar_Skullcrusher", "g"], ["Rope Pushdown", "Triceps_Pushdown_-_Rope_Attachment"]],
+      [["Close-Grip Bench", "Close-Grip_Barbell_Bench_Press"], ["Dips (triceps)", "Dips_-_Triceps_Version", "h", "Rope Pushdown"]] ] },
+    { "t": "Forearm", "l": [
+      [["Hammer Curl", "Hammer_Curls"], ["Reverse Curl", "Reverse_Barbell_Curl"]],
+      [["Wrist Curl", "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench"], ["Reverse Wrist Curl", "Palms-Down_Wrist_Curl_Over_A_Bench"]],
+      [["Farmer's Walk", "Farmers_Walk"]] ] }
+  ]},
+  { "k": "legs", "t": "Legs", "m": [
+    { "t": "Aage ki jaangh", "l": [
+      [["Squat", "Barbell_Squat", "gh", "Leg Press"], ["Leg Press", "Leg_Press", "g"], ["Leg Extension", "Leg_Extensions", "g"]],
+      [["Hack Squat", "Hack_Squat"], ["Bulgarian Split Squat", "Split_Squat_with_Dumbbells", "h", "Leg Press"]],
+      [["Goblet Squat", "Goblet_Squat"], ["Walking Lunge", "Bodyweight_Walking_Lunge"]] ] },
+    { "t": "Peeche ki jaangh", "l": [
+      [["Seated Leg Curl", "Seated_Leg_Curl", "g"]],
+      [["Romanian Deadlift", "Romanian_Deadlift"], ["Lying Leg Curl", "Lying_Leg_Curls", "g"]],
+      [["Nordic Curl", null, "h", "Seated Leg Curl", "Glute_Ham_Raise"]] ] },
+    { "t": "Hips (glutes)", "l": [
+      [["Hip Thrust", "Barbell_Hip_Thrust", "g"], ["Deep Squat", "Barbell_Full_Squat", "gh", "Leg Press (paon door rakhke)"]],
+      [["Bulgarian Split Squat", "Split_Squat_with_Dumbbells", "h", "Leg Press"], ["Romanian Deadlift", "Romanian_Deadlift"]],
+      [["Step-up", "Dumbbell_Step_Ups"], ["Cable Kickback", "One-Legged_Cable_Kickback"]] ] },
+    { "t": "Side hips", "l": [
+      [["Hip Abduction Machine", "Thigh_Abductor"]],
+      [["Cable Hip Abduction", null, "", "", "Thigh_Abductor"]],
+      [["Side-lying Leg Raise", "Side_Leg_Raises"]] ] },
+    { "t": "Andar ki jaangh", "l": [
+      [["Deep Squat", "Barbell_Full_Squat", "gh", "Leg Press (paon door rakhke)"]],
+      [["Adductor Machine", "Thigh_Adductor"]],
+      [["Sumo Squat", "Plie_Dumbbell_Squat"]] ] },
+    { "t": "Calf", "l": [
+      [["Standing Calf Raise", "Standing_Calf_Raises", "g"]],
+      [["Leg Press Calf Raise", "Calf_Press_On_The_Leg_Press_Machine"]],
+      [["Seated Calf Raise", "Seated_Calf_Raise"]] ] }
+  ]},
+  { "k": "core", "t": "Pet", "m": [
+    { "t": "Aage ka pet", "l": [
+      [["Cable Crunch", "Cable_Crunch"], ["Hanging Leg Raise", "Hanging_Leg_Raise", "h", "Reverse Crunch"]],
+      [["Reverse Crunch", "Reverse_Crunch"], ["Ab Wheel", "Barbell_Ab_Rollout", "h", "Cable Crunch"]],
+      [["Crunch", "Crunches"], ["Plank", "Plank"]] ] },
+    { "t": "Side pet", "l": [
+      [["Cable Woodchop", "Standing_Cable_Wood_Chop"]],
+      [["Side Plank", "Side_Bridge"]],
+      [["Pallof Press", "Pallof_Press"]] ] }
+  ]}
+ ]
+}
