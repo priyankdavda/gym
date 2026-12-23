@@ -15,7 +15,7 @@
 
   function load() {
     if (DATA) return Promise.resolve();
-    if (!loading) loading = fetch('data/best.json?v=1').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+    if (!loading) loading = fetch('data/best.json?v=2').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
       .then(function (d) { DATA = d; }).catch(function (e) { loading = null; throw e; });
     return loading;
   }
@@ -27,9 +27,9 @@
   }
   function libReady() { return GP.lib ? GP.lib.ready() : Promise.resolve(); }
 
-  // item = [name, library id or null, flags ("g" growth study, "h" hard at the start), easier option, id of a similar photo]
+  // item = [name, library id or null, flags ("g" growth study, "h" hard at the start), easier option, id of a similar photo, note]
   function item(it, i) {
-    var name = it[0], id = it[1], flags = it[2] || '', alt = it[3] || '', like = it[4];
+    var name = it[0], id = it[1], flags = it[2] || '', alt = it[3] || '', like = it[4], note = it[5] || '';
     var photoId = id || like, e = photoId && GP.lib ? GP.lib.get(photoId) : null;
     var src = e ? GP.lib.photo(e, 0) : 'icons/icon-192.png';
     var badges = '';
@@ -39,6 +39,7 @@
     if (alt && flags.indexOf('h') >= 0) sub = '<small class="bs-alt">Pehle aasaan: ' + esc(alt) + '</small>';
     else if (alt) sub = '<small class="bs-alt">' + esc(alt) + '</small>';
     else if (!id) sub = '<small class="bs-alt">Photo milti-julti hai</small>';
+    if (note) sub += '<small class="bs-alt">' + esc(T(note)) + '</small>';   // e.g. the photo shows a similar exercise
     var inner = '<img src="' + src + '" alt="" loading="lazy" width="76" height="57"><span class="bs-t"><strong>' + esc(name) + '</strong>' + (badges ? '<span class="bs-bs">' + badges + '</span>' : '') + sub + '</span>';
     if (!id) return '<div class="bs-it bs-it-x">' + inner + '</div>';
     return '<button type="button" class="bs-it" data-bs-open="' + esc(id) + '">' + inner + '<span class="bs-go" aria-hidden="true">›</span></button>';

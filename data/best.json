@@ -55,7 +55,7 @@
   { "k": "legs", "t": "Legs", "m": [
     { "t": "Aage ki jaangh", "l": [
       [["Squat", "Barbell_Squat", "gh", "Leg Press"], ["Leg Press", "Leg_Press", "g"], ["Leg Extension", "Leg_Extensions", "g"]],
-      [["Hack Squat", "Hack_Squat"], ["Bulgarian Split Squat", "Split_Squat_with_Dumbbells", "h", "Leg Press"]],
+      [["Hack Squat", "Hack_Squat"], ["Bulgarian Split Squat", "Split_Squat_with_Dumbbells", "h", "Leg Press", "", "Photo normal split squat ki hai. Bulgarian mein peeche ka pair bench par rakhte hain."]],
       [["Goblet Squat", "Goblet_Squat"], ["Walking Lunge", "Bodyweight_Walking_Lunge"]] ] },
     { "t": "Peeche ki jaangh", "l": [
       [["Seated Leg Curl", "Seated_Leg_Curl", "g"]],
@@ -63,12 +63,12 @@
       [["Nordic Curl", null, "h", "Seated Leg Curl", "Glute_Ham_Raise"]] ] },
     { "t": "Hips (glutes)", "l": [
       [["Hip Thrust", "Barbell_Hip_Thrust", "g"], ["Deep Squat", "Barbell_Full_Squat", "gh", "Leg Press (paon door rakhke)"]],
-      [["Bulgarian Split Squat", "Split_Squat_with_Dumbbells", "h", "Leg Press"], ["Romanian Deadlift", "Romanian_Deadlift"]],
+      [["Bulgarian Split Squat", "Split_Squat_with_Dumbbells", "h", "Leg Press", "", "Photo normal split squat ki hai. Bulgarian mein peeche ka pair bench par rakhte hain."], ["Romanian Deadlift", "Romanian_Deadlift"]],
       [["Step-up", "Dumbbell_Step_Ups"], ["Cable Kickback", "One-Legged_Cable_Kickback"]] ] },
     { "t": "Side hips", "l": [
       [["Hip Abduction Machine", "Thigh_Abductor"]],
       [["Cable Hip Abduction", null, "", "", "Thigh_Abductor"]],
-      [["Side-lying Leg Raise", "Side_Leg_Raises"]] ] },
+      [["Side-lying Leg Raise", "Side_Leg_Raises", "", "", "", "Photo khade hokar side leg raise ki hai. Aap zameen par let kar bhi kar sakte hain."]] ] },
     { "t": "Andar ki jaangh", "l": [
       [["Deep Squat", "Barbell_Full_Squat", "gh", "Leg Press (paon door rakhke)"]],
       [["Adductor Machine", "Thigh_Adductor"]],
@@ -81,7 +81,7 @@
   { "k": "core", "t": "Pet", "m": [
     { "t": "Aage ka pet", "l": [
       [["Cable Crunch", "Cable_Crunch"], ["Hanging Leg Raise", "Hanging_Leg_Raise", "h", "Reverse Crunch"]],
-      [["Reverse Crunch", "Reverse_Crunch"], ["Ab Wheel", "Barbell_Ab_Rollout", "h", "Cable Crunch"]],
+      [["Reverse Crunch", "Reverse_Crunch"], ["Ab Wheel", "Ab_Roller", "h", "Cable Crunch"]],
       [["Crunch", "Crunches"], ["Plank", "Plank"]] ] },
     { "t": "Side pet", "l": [
       [["Cable Woodchop", "Standing_Cable_Wood_Chop"]],

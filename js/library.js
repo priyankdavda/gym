@@ -30,7 +30,7 @@
 
   function load() {
     if (LIB) return Promise.resolve();
-    if (!loading) loading = fetch('data/library.json?v=1').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+    if (!loading) loading = fetch('data/library.json?v=2').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
       .then(function (list) { LIB = list; list.forEach(function (e) { MAP[e.id] = e; }); register(); })
       .catch(function (err) { if (!LIB) loading = null; throw err; });
     return loading;

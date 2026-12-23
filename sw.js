@@ -3,10 +3,10 @@
    - everything is wiped on logout (sync.js calls caches.delete),
    - login/sync (api/) is never cached.
    Photos, diagrams and the exercise list are cache-first, CSS/JS network-first. Needs https (or localhost). */
-var CACHE = 'gym-plan-v27';
-var V = '?v=32';   // same number as in private/app.php and private/login.php
+var CACHE = 'gym-plan-v28';
+var V = '?v=33';   // same number as in private/app.php and private/login.php
 var STATIC = ['css/style.css', 'js/i18n.js', 'js/i18n-more.js', 'js/sync.js', 'js/app.js', 'js/prep.js', 'js/track.js', 'js/workout.js', 'js/cardio.js', 'js/dash.js', 'js/check.js', 'js/menu.js', 'js/extra.js', 'js/bodymap.js', 'js/library.js', 'js/best.js', 'js/ppl.js']
-  .map(function (f) { return f + V; }).concat(['manifest.webmanifest', 'icons/icon-192.png', 'data/library.json?v=1', 'data/best.json?v=1', 'data/ppl.json?v=1']);
+  .map(function (f) { return f + V; }).concat(['manifest.webmanifest', 'icons/icon-192.png', 'data/library.json?v=2', 'data/best.json?v=2', 'data/ppl.json?v=1']);
 var SHELL = 'app-shell';
 
 function keep(req, res) {   // only good replies: a saved 404/503 would stay broken
